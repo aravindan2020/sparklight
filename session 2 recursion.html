@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Complete Java Recursion & Tail Recursion Learning Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172238;font:16px/1.55 Arial,sans-serif}header{background:linear-gradient(120deg,#14264c,#285bc3,#087f8c);color:white;padding:34px 5%}h1{font-size:clamp(28px,4vw,42px);margin:0}header p{max-width:850px}main{max-width:1100px;margin:22px auto;padding:0 16px}section,.example{scroll-margin-top:18px;background:white;border:1px solid #dce3ef;border-radius:14px;padding:20px;margin:15px 0}h2{margin-top:0}h3{margin-bottom:5px}.muted{color:#5d687c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.tile,.note{background:#f5f8fe;border:1px solid #dce3ef;border-radius:10px;padding:12px}pre{background:#111827;color:#e7eefb;padding:14px;border-radius:10px;white-space:pre-wrap;overflow:auto;font:13px/1.5 Consolas,monospace}.out{background:#eff8f2;border-left:4px solid #17834d;padding:10px;white-space:pre-wrap;font-family:monospace}.tag{font-size:12px;font-weight:bold;color:#2457c5;background:#edf3ff;padding:4px 8px;border-radius:20px}.tailtag{color:#087f8c;background:#e8f8f6}table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid #dce3ef;padding:8px;text-align:left}th{background:#edf3ff}.small{font-size:13px;color:#657187}footer{text-align:center;color:#657187;padding:24px}
+</style></head><body>
+<header><span class="tag">JAVA · BEGINNER LEARNING LAB</span><h1>Recursion & Tail Recursion</h1><p>20 Java examples with ELI10 explanations, step-by-step outputs, and time/space complexity derivations. Designed for first-year students.</p></header>
+<main>
+<section id="concepts">
+<h2>Why do we use recursion?</h2><p>Recursion is useful when a problem can be solved by solving a smaller version of the same problem. The method repeats the same logic with a smaller input instead of writing every step separately.</p>
+<div class="grid">
+<div class="tile"><b>Nested folders</b><br>Open a folder, then repeat the same process for each subfolder.</div>
+<div class="tile"><b>Family tree</b><br>Look at each child, then repeat for that child's children.</div>
+<div class="tile"><b>Maze solving</b><br>Try a path, move forward, and return to try another route if needed.</div>
+<div class="tile"><b>Divide and conquer</b><br>Break a large problem into smaller similar problems, as in merge sort.</div></div>
+<div class="note"><b>ELI10 analogy:</b> Imagine opening a box that contains a smaller box, which contains another smaller box. You keep opening boxes until you reach the final box. That final stopping point is the base condition.</div>
+<h2>Definition of recursion</h2><p><b>Recursion</b> is a programming technique in which a method calls itself to solve a smaller or simpler version of the same problem until a stopping condition is reached.</p>
+<pre>method solve(problem) {
+    if (baseCondition) return answer;
+    return solve(smallerProblem);
+}</pre>
+<h2>What is a base condition?</h2><p>The <b>base condition</b> (base case) is the condition that stops further recursive calls. Without a reachable base condition, the calls may continue until Java throws <code>StackOverflowError</code>.</p>
+<pre>int countDown(int n) {
+    if (n == 0) return 0;  // base condition
+    return countDown(n - 1);
+}</pre>
+<div class="note"><b>ELI10:</b> When climbing stairs, you need to know when you have reached the top. “I am at the top” is the stopping condition.</div>
+<h2>What is the return statement?</h2><p><code>return</code> ends the current method call and sends a value back to its caller. When a recursive call finishes, its caller resumes from the point where it was waiting.</p>
+<pre>int sum(int n) {
+    if (n == 0) return 0;
+    return n + sum(n - 1);
+}</pre><p>For <code>sum(3)</code>: sum(0) returns 0 → sum(1) returns 1 → sum(2) returns 3 → sum(3) returns 6.</p>
+<h2>What is the call stack?</h2><p>The <b>call stack</b> stores information about active method calls. Each call has its own stack frame (parameters and local variables). It follows LIFO: Last In, First Out.</p>
+<pre>sum(3) waits for sum(2)
+  sum(2) waits for sum(1)
+    sum(1) waits for sum(0)
+      sum(0) returns 0  ← base case
+    sum(1) returns 1
+  sum(2) returns 3
+sum(3) returns 6</pre>
+<p>New calls are pushed onto the stack. When a call returns, its frame is popped and the waiting caller resumes. A call stack shows one active chain; a recursion tree shows all branches.</p>
+<h2>How to derive complexity</h2><table><tr><th>Pattern</th><th>Time</th><th>Auxiliary stack space</th><th>Reason</th></tr><tr><td>One call; n decreases by 1</td><td>O(n)</td><td>O(n)</td><td>About n active calls at deepest point</td></tr><tr><td>One call; n divided by 2</td><td>O(log n)</td><td>O(log n)</td><td>Input halves each call</td></tr><tr><td>Two calls, e.g. Fibonacci</td><td>O(2ⁿ) upper bound</td><td>O(n)</td><td>Many branches, deepest path has length n</td></tr><tr><td>Tail recursion in Java</td><td>Depends on calls</td><td>O(depth)</td><td>Java does not guarantee tail-call optimization</td></tr></table>
+<p class="small">Space complexity here means auxiliary call-stack space, excluding input storage and output. Tail recursion still consumes stack frames in Java.</p>
+</section>
+<section id="basic"><h2>10 Basic Recursion Examples</h2><p class="muted">All ten examples below are included on this page, with Java code, expected output, ELI10 explanation, and complexity.</p><p class="muted">In non-tail examples, work may remain after the recursive call returns. The examples are short methods to place inside a Java class.</p><div id="basicList"></div></section>
+<section id="tail"><h2>10 Tail Recursion Examples</h2><p class="muted">All ten examples below are included on this page, with Java code, expected output, ELI10 explanation, and complexity.</p><p class="muted">A method is tail-recursive when its recursive call is the final operation. No calculation remains after that call returns.</p><div id="tailList"></div></section>
+<section id="compare"><h2>Compare & Practice</h2><table><tr><th>Feature</th><th>Non-tail recursion</th><th>Tail recursion</th></tr><tr><td>Recursive call</td><td>May have work after it</td><td>Last operation</td></tr><tr><td>Example</td><td>return n * fact(n-1);</td><td>return fact(n-1, result*n);</td></tr><tr><td>Java stack space</td><td>O(depth)</td><td>O(depth)</td></tr><tr><td>Java optimization</td><td>No general elimination</td><td>No guaranteed tail-call optimization</td></tr></table>
+<h3>Student practice</h3><ol><li>Print N to 1 using recursion.</li><li>Find the product of digits.</li><li>Find sum of digits using tail recursion.</li><li>Find GCD using tail recursion.</li><li>For every method, identify the base case, recursive call, and maximum stack depth.</li></ol><div class="note"><b>Classroom cycle:</b> PREDICT → CODE → RUN → OBSERVE → EXPLAIN → MODIFY. Ask students to predict the output before running the program.</div></section>
+</main><footer>Java Recursion Learning Lab · Beginner-friendly · No external libraries</footer>
+<script>
+const B=[
+["1. Print 1 to N","print(1, 5)",`void print(int c,int n){\n if(c>n) return;\n System.out.println(c);\n print(c+1,n);\n}`,"1\n2\n3\n4\n5","print(1,5) prints 1 then calls print(2,5). It continues printing 2, 3, 4, 5. print(6,5) stops. Printing happens on the way down.","T(n)=T(n−1)+O(1). There are n calls, so O(n).","n calls are active at maximum depth: O(n)."],
+["2. Print N to 1","print(5)",`void print(int n){\n if(n==0) return;\n System.out.println(n);\n print(n-1);\n}`,"5\n4\n3\n2\n1","Print 5, call print(4), print 4, and continue until print(0) stops.","One call per number: T(n)=T(n−1)+O(1)=O(n).","O(n) stack frames."],
+["3. Sum of first N numbers","sum(5)",`int sum(int n){\n if(n==0) return 0;\n return n+sum(n-1);\n}`,"15","sum(5) waits for sum(4), down to sum(0). Base returns 0. Unwinding returns 1, 3, 6, 10, 15.","T(n)=T(n−1)+O(1)=O(n).","Maximum n+1 active calls: O(n)."],
+["4. Factorial","factorial(5)",`int factorial(int n){\n if(n<=1) return 1;\n return n*factorial(n-1);\n}`,"120","5 waits for 4, 4 waits for 3, then 2 and 1. Base returns 1. Unwinding multiplies: 2, 6, 24, 120.","One multiplication per call: O(n).","n active frames: O(n)."],
+["5. Power xⁿ","power(2,4)",`int power(int x,int n){\n if(n==0) return 1;\n return x*power(x,n-1);\n}`,"16","Calls reduce exponent 4→3→2→1→0. Base returns 1; unwinding multiplies by 2 four times.","O(n) calls and multiplications.","O(n) stack."],
+["6. Count digits","countDigits(5274)",`int countDigits(int n){\n if(n==0) return 0;\n return 1+countDigits(n/10);\n}`,"4","5274 becomes 527, 52, 5, 0. Base returns 0; each waiting call adds 1. For input 0, handle separately and return 1.","For d digits, O(d), or O(log₁₀ n) for positive n.","O(d) stack."],
+["7. Sum of digits","sumDigits(1234)",`int sumDigits(int n){\n if(n==0) return 0;\n return n%10+sumDigits(n/10);\n}`,"10","Extract 4, then 3, then 2, then 1. Base returns 0. Unwinding: 4, 7, 9, 10.","One call per digit: O(d)=O(log n).","O(d) stack."],
+["8. Reverse number (accumulator bridge)","reverse(1234,0)",`int reverse(int n,int result){\n if(n==0) return result;\n return reverse(n/10,result*10+n%10);\n}`,"4321","Pass the partial answer forward: 4 → 43 → 432 → 4321. This accumulator version is technically tail-recursive; it is included here as a bridge to the next section.","O(d) calls for d digits.","O(d) Java stack."],
+["9. Fibonacci","fib(5)",`int fib(int n){\n if(n<=1) return n;\n return fib(n-1)+fib(n-2);\n}`,"5","fib(5) branches into fib(4)+fib(3). Calls continue until fib(1)=1 and fib(0)=0; results are added. Repeated subproblems are recalculated.","Exponential growth; O(2ⁿ) is a valid upper bound (more tightly Θ(φⁿ)).","Deepest active path is n: O(n)."],
+["10. Sum array elements","sum({10,20,30},0)",`int sum(int[] a,int i){\n if(i==a.length) return 0;\n return a[i]+sum(a,i+1);\n}`,"60","Index 0 waits for 1, then 2, then 3. Base returns 0. Unwinding adds 30, then 20, then 10: total 60.","Each element once: T(n)=T(n−1)+O(1)=O(n).","n active frames: O(n)."]
+];
+const T=[
+["1. Print 1 to N","print(1,5)",`int print(int c,int n){\n if(c>n) return 0;\n System.out.println(c);\n return print(c+1,n);\n}`,"1\n2\n3\n4\n5","Print c, then directly return the next call. Prints 1, 2, 3, 4, 5. print(6,5) returns 0. Nothing is left to do after the recursive call.","T(n)=T(n−1)+O(1)=O(n).","O(n) stack in Java; Java does not guarantee tail-call optimization."],
+["2. Print N to 1","print(5)",`int print(int n){\n if(n==0) return 0;\n System.out.println(n);\n return print(n-1);\n}`,"5\n4\n3\n2\n1","Print current n, then pass n−1. Stop at zero. The recursive call is the final operation.","O(n) calls.","O(n) Java stack."],
+["3. Sum of first N numbers","sum(5,0)",`int sum(int n,int result){\n if(n==0) return result;\n return sum(n-1,result+n);\n}`,"15","Start result=0. Add 5→5, 4→9, 3→12, 2→14, 1→15. At n=0 return result.","O(n) calls and additions.","O(n) Java stack."],
+["4. Factorial","factorial(5,1)",`int factorial(int n,int result){\n if(n==0) return result;\n return factorial(n-1,result*n);\n}`,"120","Start result=1. Multiply by 5→5, by 4→20, by 3→60, by 2→120, by 1→120. Return at n=0.","O(n) calls and multiplications.","O(n) Java stack."],
+["5. Power xⁿ","power(2,4,1)",`int power(int x,int n,int result){\n if(n==0) return result;\n return power(x,n-1,result*x);\n}`,"16","Start result=1. Multiply by 2 on each call: 2, 4, 8, 16. At exponent zero, return 16.","O(n) calls.","O(n) Java stack."],
+["6. Sum of digits","sumDigits(1234,0)",`int sumDigits(int n,int sum){\n if(n==0) return sum;\n return sumDigits(n/10,sum+n%10);\n}`,"10","Add last digit to the running sum: 4→4, 3→7, 2→9, 1→10. When n=0, return 10.","O(d) calls for d digits, or O(log n).","O(d) Java stack."],
+["7. Count digits","countDigits(5274,0)",`int countDigits(int n,int count){\n if(n==0) return count;\n return countDigits(n/10,count+1);\n}`,"4","Remove one digit and increase count: 5274→1, 527→2, 52→3, 5→4, then 0 returns 4. Handle input 0 separately as one digit.","O(d) calls for d digits.","O(d) Java stack."],
+["8. GCD","gcd(48,18)",`int gcd(int a,int b){\n if(b==0) return a;\n return gcd(b,a%b);\n}`,"6","gcd(48,18)→gcd(18,12)→gcd(12,6)→gcd(6,0). Base returns 6.","Euclidean algorithm takes O(log(min(a,b))) calls.","O(log(min(a,b))) stack."],
+["9. Decimal to binary","toBinary(13, '')",`String toBinary(int n,String result){\n if(n==0) return result;\n return toBinary(n/2,(n%2)+result);\n}`,"1101","Remainders are 1, 0, 1, 1. Prepend each remainder to the result: 1→01→101→1101. For input zero, handle separately and output 0.","O(log n) recursive calls. Simple String concatenation can make total copying O((log n)²).","O(log n) stack, plus result-string storage."],
+["10. Sum array elements","sum(a,0,0)",`int sum(int[] a,int i,int result){\n if(i==a.length) return result;\n return sum(a,i+1,result+a[i]);\n}`,"60","Start sum=0. Add 10→10, 20→30, 30→60. When index reaches array length, return 60.","Each element once: O(n).","O(n) Java stack."]
+];
+function esc(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")}
+function cards(data,where,kind){document.getElementById(where).innerHTML=data.map((e,i)=>`<article class="example"><span class="tag ${kind==='tail'?'tailtag':''}">${kind==='tail'?'TAIL RECURSION':'BASIC RECURSION'} · EXAMPLE ${i+1}</span><h3>${e[0]}</h3><p><b>Input:</b> ${e[1]}</p><b>Java method</b><pre>${esc(e[2])}</pre><b>Expected output</b><div class="out">${esc(e[3])}</div><h4>ELI10 step-by-step explanation</h4><p>${e[4]}</p><h4>Time complexity derivation</h4><p>${e[5]}</p><h4>Space complexity derivation</h4><p>${e[6]}</p></article>`).join("")}
+cards(B,"basicList","basic");cards(T,"tailList","tail");
+</script></body></html>
