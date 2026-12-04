@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA in Java – ELI10 Practice Library</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--blue:#2457c5;--soft:#eaf1ff;--code:#101827;--green:#087f5b}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#102a56,#2457c5);color:#fff;padding:38px 28px}
+.hero{max-width:1400px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:700;opacity:.8}
+h1{font-size:clamp(2rem,4vw,3.3rem);line-height:1.08;margin:10px 0}
+header p{max-width:850px;color:#e4edff;margin:10px 0 0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stat{border:1px solid #ffffff44;background:#ffffff12;border-radius:12px;padding:9px 14px;font-weight:700}
+.layout{max-width:1500px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+nav{position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;max-height:calc(100vh - 28px);overflow:auto;box-shadow:0 8px 24px #1c35520a}
+nav h2{font-size:1rem;margin:0 0 10px}
+nav a{display:block;text-decoration:none;color:#334155;padding:8px 10px;border-radius:8px;font-size:.88rem}
+nav a:hover{background:var(--soft);color:var(--blue)}
+main{min-width:0}
+.intro,.module-heading,.exercise{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.intro{padding:20px 22px;margin-bottom:22px}
+.intro h2{margin:0 0 6px;font-size:1.25rem}
+.intro p{margin:6px 0;color:var(--muted)}
+.module{scroll-margin-top:16px;margin-bottom:34px}
+.module-heading{padding:22px;margin-bottom:14px;background:#edf3ff}
+.module-heading span{font-size:.75rem;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+.module-heading h2{margin:4px 0;font-size:1.7rem}
+.module-heading p{margin:0;color:var(--muted)}
+.exercise{padding:20px 22px;margin:14px 0;scroll-margin-top:16px;box-shadow:0 5px 18px #1c355207}
+.exercise-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.number{font-size:.78rem;font-weight:800;color:var(--blue);background:var(--soft);padding:4px 9px;border-radius:99px}
+.level{font-size:.78rem;color:var(--muted)}
+.exercise h3{font-size:1.18rem;margin:10px 0 8px}
+.eli{background:#f0faf6;border-left:4px solid var(--green);padding:10px 13px;border-radius:7px;margin:10px 0 16px}
+h4{font-size:.88rem;margin:13px 0 7px;color:#334155}
+pre{margin:0;background:var(--code);color:#e6edf7;padding:15px;border-radius:10px;overflow:auto;white-space:pre-wrap;tab-size:4;font:13px/1.55 Consolas,Monaco,monospace}
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.io-grid pre{background:#f1f5f9;color:#172033;border:1px solid var(--line);min-height:54px}
+.complexity{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.complexity span{background:#f8fafc;border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:.88rem}
+footer{max-width:1500px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);font-size:.88rem}
+.toplink{position:fixed;right:20px;bottom:20px;background:var(--blue);color:white;text-decoration:none;padding:10px 14px;border-radius:999px;box-shadow:0 6px 20px #102a5633;font-weight:700}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none}nav div{display:grid;grid-template-columns:1fr 1fr;gap:2px}}
+@media(max-width:560px){.io-grid{grid-template-columns:1fr}.exercise{padding:16px}header{padding:28px 18px}}
+@media print{nav,.toplink{display:none}.layout{display:block}body{background:white}.exercise{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body id="top">
+<header><div class="hero">
+<div class="eyebrow">DSA · Java · Beginner friendly</div>
+<h1>Arrays & Strings<br>ELI10 Practice Library</h1>
+<p>A single continuous learning page with Java examples, simple explanations, sample input/output, and time and space complexity. Use the in-page contents to jump to any module—there are no tabs.</p>
+<div class="stats"><span class="stat">100 worked examples</span><span class="stat">10 learning sections</span><span class="stat">Java programs</span><span class="stat">Single page · In-page navigation</span></div>
+</div></header>
+<div class="layout">
+<nav aria-label="In-page contents"><h2>Jump to a module</h2><div><a href="#module-1">Module 1 · Array Fundamentals</a><a href="#module-2">Module 2 · String Fundamentals</a><a href="#module-3">Module 3 · Brute-Force Problem Solving</a><a href="#module-4">Module 4 · Two-Pointer Technique</a><a href="#module-5">Module 5 · Sliding Window Technique</a><a href="#module-6">Module 6 · Prefix Sums and Difference Arrays</a><a href="#module-7">Module 7 · Hash Maps with Array Patterns</a><a href="#module-8">Module 8 · String Problem-Solving Patterns</a><a href="#module-9">Module 9 · Pattern Selection and Complexity Analysis</a><a href="#module-10">Module 10 · Advanced Challenge Problems</a></div></nav>
+<main>
+<div class="intro"><h2>How students should use this page</h2>
+<p><b>1.</b> Read the ELI10 explanation. <b>2.</b> Predict the output before running the code. <b>3.</b> Trace the important variables on paper. <b>4.</b> Run the Java code and test a new input. <b>5.</b> Explain the time and space complexity in your own words.</p>
+<p><b>Note:</b> These are focused classroom examples. Add <code>import java.util.*;</code> at the top when a program uses <code>Arrays</code>, <code>Map</code>, <code>HashMap</code>, <code>Set</code>, or <code>HashSet</code>. Place each snippet inside <code>public static void main(String[] args)</code> in a Java class. A few examples are intentionally baseline approaches so students can compare them with optimized patterns.</p>
+</div>
+<section class="module" id="module-1"><div class="module-heading"><span>MODULE 01</span><h2>Array Fundamentals</h2><p>12 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-1">
+          <div class="exercise-top"><span class="number">Exercise 1</span><span class="level">Java · Worked example</span></div>
+          <h3>Declare an integer array and print all elements</h3>
+          <p class="eli"><strong>ELI10:</strong> Create an array, then visit each box from left to right.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {4, 8, 2, 9};
+for (int i = 0; i &lt; a.length; i++) {
+    System.out.print(a[i] + &quot; &quot;);
+}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: {4, 8, 2, 9}</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 4 8 2 9</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-2">
+          <div class="exercise-top"><span class="number">Exercise 2</span><span class="level">Java · Worked example</span></div>
+          <h3>Read N integers and store them in an array</h3>
+          <p class="eli"><strong>ELI10:</strong> Ask how many values are needed, create that many boxes, and fill each box.</p>
+          <h4>Java program</h4>
+          <pre><code>Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+int[] a = new int[n];
+for (int i = 0; i &lt; n; i++) a[i] = sc.nextInt();
+System.out.println(Arrays.toString(a));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: 4
+7 3 9 2</pre></div>
+            <div><h4>Expected output</h4><pre>Output: [7, 3, 9, 2]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-3">
+          <div class="exercise-top"><span class="number">Exercise 3</span><span class="level">Java · Worked example</span></div>
+          <h3>Find the sum and average</h3>
+          <p class="eli"><strong>ELI10:</strong> Add every number to a running total. Divide by the number of values for the average.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {5, 10, 15};
+int sum = 0;
+for (int x : a) sum += x;
+double avg = (double) sum / a.length;
+System.out.println(&quot;Sum=&quot; + sum + &quot;, Average=&quot; + avg);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: {5, 10, 15}</pre></div>
+            <div><h4>Expected output</h4><pre>Output: Sum=30, Average=10.0</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-4">
+          <div class="exercise-top"><span class="number">Exercise 4</span><span class="level">Java · Worked example</span></div>
+          <h3>Find largest and smallest elements</h3>
+          <p class="eli"><strong>ELI10:</strong> Keep two trackers. Update the largest or smallest whenever a better value appears.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {7, 2, 11, 4};
+int min = a[0], max = a[0];
+for (int x : a) {
+    if (x &lt; min) min = x;
+    if (x &gt; max) max = x;
+}
+System.out.println(&quot;Min=&quot; + min + &quot;, Max=&quot; + max);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: {7, 2, 11, 4}</pre></div>
+            <div><h4>Expected output</h4><pre>Output: Min=2, Max=11</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-5">
+          <div class="exercise-top"><span class="number">Exercise 5</span><span class="level">Java · Worked example</span></div>
+          <h3>Count even and odd numbers</h3>
+          <p class="eli"><strong>ELI10:</strong> Check each number&#x27;s remainder after division by 2.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {2, 7, 8, 5, 10};
+int even = 0, odd = 0;
+for (int x : a) {
+    if (x % 2 == 0) even++; else odd++;
+}
+System.out.println(&quot;Even=&quot; + even + &quot;, Odd=&quot; + odd);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: {2, 7, 8, 5, 10}</pre></div>
+            <div><h4>Expected output</h4><pre>Output: Even=3, Odd=2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-6">
+          <div class="exercise-top"><span class="number">Exercise 6</span><span class="level">Java · Worked example</span></div>
+          <h3>Linear search</h3>
+          <p class="eli"><strong>ELI10:</strong> Look at every element until the target is found. Return its index, or -1 if missing.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {6, 3, 9, 2};
+int target = 9, answer = -1;
+for (int i = 0; i &lt; a.length; i++)
+    if (a[i] == target) { answer = i; break; }
+System.out.println(answer);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: array {6, 3, 9, 2}, target 9</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-7">
+          <div class="exercise-top"><span class="number">Exercise 7</span><span class="level">Java · Worked example</span></div>
+          <h3>Update an element at an index</h3>
+          <p class="eli"><strong>ELI10:</strong> An array index is like a numbered locker. Put the new value in the selected locker.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {10, 20, 30};
+int index = 1, newValue = 99;
+if (index &gt;= 0 &amp;&amp; index &lt; a.length) a[index] = newValue;
+System.out.println(Arrays.toString(a));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: {10, 20, 30}, index=1, value=99</pre></div>
+            <div><h4>Expected output</h4><pre>Output: [10, 99, 30]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(1)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-8">
+          <div class="exercise-top"><span class="number">Exercise 8</span><span class="level">Java · Worked example</span></div>
+          <h3>Insert at a specified position</h3>
+          <p class="eli"><strong>ELI10:</strong> Make a larger array, copy values before the position, place the new value, then copy the rest.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {10, 20, 40};
+int pos = 2, value = 30;
+int[] b = new int[a.length + 1];
+for (int i = 0; i &lt; pos; i++) b[i] = a[i];
+b[pos] = value;
+for (int i = pos; i &lt; a.length; i++) b[i + 1] = a[i];
+System.out.println(Arrays.toString(b));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: {10, 20, 40}, position=2, value=30</pre></div>
+            <div><h4>Expected output</h4><pre>Output: [10, 20, 30, 40]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-9">
+          <div class="exercise-top"><span class="number">Exercise 9</span><span class="level">Java · Worked example</span></div>
+          <h3>Delete from a specified position</h3>
+          <p class="eli"><strong>ELI10:</strong> Create a smaller array and skip the element at the position being deleted.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {10, 20, 30, 40};
+int pos = 1;
+int[] b = new int[a.length - 1];
+for (int i = 0; i &lt; b.length; i++)
+    b[i] = a[i &lt; pos ? i : i + 1];
+System.out.println(Arrays.toString(b));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: {10, 20, 30, 40}, delete index=1</pre></div>
+            <div><h4>Expected output</h4><pre>Output: [10, 30, 40]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-10">
+          <div class="exercise-top"><span class="number">Exercise 10</span><span class="level">Java · Worked example</span></div>
+          <h3>Reverse an array</h3>
+          <p class="eli"><strong>ELI10:</strong> Swap the first and last values, then move inward until the pointers meet.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {1, 2, 3, 4, 5};
+int l = 0, r = a.length - 1;
+while (l &lt; r) {
+    int t = a[l]; a[l] = a[r]; a[r] = t;
+    l++; r--;
+}
+System.out.println(Arrays.toString(a));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [1, 2, 3, 4, 5]</pre></div>
+            <div><h4>Expected output</h4><pre>Output: [5, 4, 3, 2, 1]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-11">
+          <div class="exercise-top"><span class="number">Exercise 11</span><span class="level">Java · Worked example</span></div>
+          <h3>Find second-largest distinct element</h3>
+          <p class="eli"><strong>ELI10:</strong> Track the largest and second-largest different values in one pass.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a = {12, 5, 9, 12, 7};
+int first = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+for (int x : a) {
+    if (x &gt; first) { second = first; first = x; }
+    else if (x &lt; first &amp;&amp; x &gt; second) second = x;
+}
+System.out.println(second == Integer.MIN_VALUE ? &quot;Not found&quot; : second);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [12, 5, 9, 12, 7]</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 9</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-12">
+          <div class="exercise-top"><span class="number">Exercise 12</span><span class="level">Java · Worked example</span></div>
+          <h3>Analyse basic array operations</h3>
+          <p class="eli"><strong>ELI10:</strong> Array indexing jumps straight to a location; searching and shifting may visit many locations.</p>
+          <h4>Java program</h4>
+          <pre><code>// Access: int x = a[2];       // O(1)
+// Update: a[2] = 50;          // O(1)
+// Search: scan all values     // O(n)
+// Insert/delete in middle: shift values // O(n)
+System.out.println(&quot;Access/update are constant-time; scan/shift grow with n.&quot;);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: n = 1,000 elements</pre></div>
+            <div><h4>Expected output</h4><pre>Output: Access/update: O(1); search/shift: O(n)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(1) access; O(n) scan/shift</span><span><b>Space:</b> O(1) extra for access/scan</span></div>
+        </article></section><section class="module" id="module-2"><div class="module-heading"><span>MODULE 02</span><h2>String Fundamentals</h2><p>10 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-13">
+          <div class="exercise-top"><span class="number">Exercise 13</span><span class="level">Java · Worked example</span></div>
+          <h3>Print each character separately</h3>
+          <p class="eli"><strong>ELI10:</strong> A string is a row of characters. Use an index to visit each character.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;JAVA&quot;;
+for (int i = 0; i &lt; s.length(); i++)
+    System.out.println(s.charAt(i));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: JAVA</pre></div>
+            <div><h4>Expected output</h4><pre>Output: J
+A
+V
+A</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-14">
+          <div class="exercise-top"><span class="number">Exercise 14</span><span class="level">Java · Worked example</span></div>
+          <h3>Find length without length()</h3>
+          <p class="eli"><strong>ELI10:</strong> Count characters by moving through the string until no next character exists.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;hello&quot;;
+int count = 0;
+for (char ch : s.toCharArray()) count++;
+System.out.println(count);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: hello</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 5</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n) for toCharArray; O(1) with charAt loop</span></div>
+        </article>
+        <article class="exercise" id="exercise-15">
+          <div class="exercise-top"><span class="number">Exercise 15</span><span class="level">Java · Worked example</span></div>
+          <h3>Count vowels, consonants, digits and spaces</h3>
+          <p class="eli"><strong>ELI10:</strong> Classify each character: vowel, letter, digit, or whitespace.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;Java 101&quot;;
+int v=0, c=0, d=0, sp=0;
+for (char ch : s.toLowerCase().toCharArray()) {
+    if (&quot;aeiou&quot;.indexOf(ch) &gt;= 0) v++;
+    else if (ch &gt;= &#x27;a&#x27; &amp;&amp; ch &lt;= &#x27;z&#x27;) c++;
+    else if (Character.isDigit(ch)) d++;
+    else if (Character.isWhitespace(ch)) sp++;
+}
+System.out.println(v+&quot; &quot;+c+&quot; &quot;+d+&quot; &quot;+sp);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: Java 101</pre></div>
+            <div><h4>Expected output</h4><pre>Output: vowels=2, consonants=2, digits=3, spaces=1</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n) for lowercase copy</span></div>
+        </article>
+        <article class="exercise" id="exercise-16">
+          <div class="exercise-top"><span class="number">Exercise 16</span><span class="level">Java · Worked example</span></div>
+          <h3>Convert lowercase to uppercase manually</h3>
+          <p class="eli"><strong>ELI10:</strong> For English lowercase letters, subtract the difference between &#x27;a&#x27; and &#x27;A&#x27;.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;cat&quot;;
+StringBuilder out = new StringBuilder();
+for (char ch : s.toCharArray()) {
+    if (ch &gt;= &#x27;a&#x27; &amp;&amp; ch &lt;= &#x27;z&#x27;) ch = (char)(ch - &#x27;a&#x27; + &#x27;A&#x27;);
+    out.append(ch);
+}
+System.out.println(out);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: cat</pre></div>
+            <div><h4>Expected output</h4><pre>Output: CAT</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-17">
+          <div class="exercise-top"><span class="number">Exercise 17</span><span class="level">Java · Worked example</span></div>
+          <h3>Reverse a string with a loop</h3>
+          <p class="eli"><strong>ELI10:</strong> Read characters from the last index back to the first.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;hello&quot;;
+String rev = &quot;&quot;;
+for (int i = s.length()-1; i &gt;= 0; i--) rev += s.charAt(i);
+System.out.println(rev);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: hello</pre></div>
+            <div><h4>Expected output</h4><pre>Output: olleh</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²) due to repeated String creation</span><span><b>Space:</b> O(n²) temporary copying</span></div>
+        </article>
+        <article class="exercise" id="exercise-18">
+          <div class="exercise-top"><span class="number">Exercise 18</span><span class="level">Java · Worked example</span></div>
+          <h3>Compare strings without equals()</h3>
+          <p class="eli"><strong>ELI10:</strong> Compare lengths, then compare matching positions one by one.</p>
+          <h4>Java program</h4>
+          <pre><code>String a = &quot;cat&quot;, b = &quot;cat&quot;;
+boolean same = a.length() == b.length();
+for (int i=0; same &amp;&amp; i&lt;a.length(); i++)
+    if (a.charAt(i) != b.charAt(i)) same = false;
+System.out.println(same);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: cat, cat</pre></div>
+            <div><h4>Expected output</h4><pre>Output: true</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-19">
+          <div class="exercise-top"><span class="number">Exercise 19</span><span class="level">Java · Worked example</span></div>
+          <h3>Demonstrate String immutability</h3>
+          <p class="eli"><strong>ELI10:</strong> A String cannot be changed in place. Methods create a new String instead.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;cat&quot;;
+String changed = s.concat(&quot;s&quot;);
+System.out.println(s);
+System.out.println(changed);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: s=&quot;cat&quot; then concat(&quot;s&quot;)</pre></div>
+            <div><h4>Expected output</h4><pre>Output: cat
+cats</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n) for new string</span></div>
+        </article>
+        <article class="exercise" id="exercise-20">
+          <div class="exercise-top"><span class="number">Exercise 20</span><span class="level">Java · Worked example</span></div>
+          <h3>Reverse with StringBuilder</h3>
+          <p class="eli"><strong>ELI10:</strong> StringBuilder is a changeable character sequence and has a ready-made reverse method.</p>
+          <h4>Java program</h4>
+          <pre><code>StringBuilder sb = new StringBuilder(&quot;hello&quot;);
+sb.reverse();
+System.out.println(sb);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: hello</pre></div>
+            <div><h4>Expected output</h4><pre>Output: olleh</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-21">
+          <div class="exercise-top"><span class="number">Exercise 21</span><span class="level">Java · Worked example</span></div>
+          <h3>Character frequency</h3>
+          <p class="eli"><strong>ELI10:</strong> Use a map: the character is the key and its count is the value.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;banana&quot;;
+Map&lt;Character,Integer&gt; freq = new LinkedHashMap&lt;&gt;();
+for (char ch : s.toCharArray())
+    freq.put(ch, freq.getOrDefault(ch, 0) + 1);
+System.out.println(freq);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: banana</pre></div>
+            <div><h4>Expected output</h4><pre>Output: {b=1, a=3, n=2}</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k), k = distinct characters</span></div>
+        </article>
+        <article class="exercise" id="exercise-22">
+          <div class="exercise-top"><span class="number">Exercise 22</span><span class="level">Java · Worked example</span></div>
+          <h3>First non-repeating character</h3>
+          <p class="eli"><strong>ELI10:</strong> Count each character, then scan again to find the first one with count 1.</p>
+          <h4>Java program</h4>
+          <pre><code>String s = &quot;swiss&quot;;
+Map&lt;Character,Integer&gt; f = new LinkedHashMap&lt;&gt;();
+for (char ch : s.toCharArray()) f.put(ch, f.getOrDefault(ch,0)+1);
+char ans = &#x27;\0&#x27;;
+for (char ch : s.toCharArray()) if (f.get(ch)==1) { ans=ch; break; }
+System.out.println(ans==&#x27;\0&#x27; ? &quot;None&quot; : ans);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: swiss</pre></div>
+            <div><h4>Expected output</h4><pre>Output: w</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article></section><section class="module" id="module-3"><div class="module-heading"><span>MODULE 03</span><h2>Brute-Force Problem Solving</h2><p>10 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-23">
+          <div class="exercise-top"><span class="number">Exercise 23</span><span class="level">Java · Worked example</span></div>
+          <h3>All pairs with target sum</h3>
+          <p class="eli"><strong>ELI10:</strong> Try every pair. This is simple but may repeat many comparisons.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,7,4,5}; int target=9;
+for(int i=0;i&lt;a.length;i++)
+ for(int j=i+1;j&lt;a.length;j++)
+  if(a[i]+a[j]==target) System.out.println(a[i]+&quot;, &quot;+a[j]);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [2,7,4,5], target=9</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 2, 7</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1) excluding output</span></div>
+        </article>
+        <article class="exercise" id="exercise-24">
+          <div class="exercise-top"><span class="number">Exercise 24</span><span class="level">Java · Worked example</span></div>
+          <h3>Pairs with difference K</h3>
+          <p class="eli"><strong>ELI10:</strong> Try every pair and check the absolute difference.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,5,3,4,2}; int k=2;
+for(int i=0;i&lt;a.length;i++)
+ for(int j=i+1;j&lt;a.length;j++)
+  if(Math.abs(a[i]-a[j])==k) System.out.println(a[i]+&quot; &quot;+a[j]);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [1,5,3,4,2], K=2</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 1 3; 5 3; 3 4; 4 2 (pair order follows loops)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-25">
+          <div class="exercise-top"><span class="number">Exercise 25</span><span class="level">Java · Worked example</span></div>
+          <h3>Maximum subarray sum by brute force</h3>
+          <p class="eli"><strong>ELI10:</strong> Choose every start and end position, add the range, and remember the best sum.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={-2,1,-3,4,-1,2,1,-5,4};
+int best=Integer.MIN_VALUE;
+for(int i=0;i&lt;a.length;i++) {
+ int sum=0;
+ for(int j=i;j&lt;a.length;j++) { sum+=a[j]; best=Math.max(best,sum); }
+}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [-2,1,-3,4,-1,2,1,-5,4]</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 6</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-26">
+          <div class="exercise-top"><span class="number">Exercise 26</span><span class="level">Java · Worked example</span></div>
+          <h3>Count all non-empty subarrays</h3>
+          <p class="eli"><strong>ELI10:</strong> Every start index can pair with each end index at or after it.</p>
+          <h4>Java program</h4>
+          <pre><code>int n=4, count=0;
+for(int i=0;i&lt;n;i++)
+ for(int j=i;j&lt;n;j++) count++;
+System.out.println(count);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: n=4</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 10</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-27">
+          <div class="exercise-top"><span class="number">Exercise 27</span><span class="level">Java · Worked example</span></div>
+          <h3>Maximum product of two elements</h3>
+          <p class="eli"><strong>ELI10:</strong> Try every pair and remember the largest product.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={-10,-3,2,8};
+int best=Integer.MIN_VALUE;
+for(int i=0;i&lt;a.length;i++)
+ for(int j=i+1;j&lt;a.length;j++) best=Math.max(best,a[i]*a[j]);
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [-10,-3,2,8]</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 30</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-28">
+          <div class="exercise-top"><span class="number">Exercise 28</span><span class="level">Java · Worked example</span></div>
+          <h3>Find duplicates using nested loops</h3>
+          <p class="eli"><strong>ELI10:</strong> Compare each value with all values after it.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={3,1,3,2,1};
+for(int i=0;i&lt;a.length;i++)
+ for(int j=i+1;j&lt;a.length;j++)
+  if(a[i]==a[j]) System.out.println(a[i]);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [3,1,3,2,1]</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 3
+1</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-29">
+          <div class="exercise-top"><span class="number">Exercise 29</span><span class="level">Java · Worked example</span></div>
+          <h3>Naive substring matching</h3>
+          <p class="eli"><strong>ELI10:</strong> Try the pattern at each possible start position and compare characters.</p>
+          <h4>Java program</h4>
+          <pre><code>String text=&quot;BANANA&quot;, p=&quot;ANA&quot;;
+for(int i=0;i&lt;=text.length()-p.length();i++) {
+ int j=0;
+ while(j&lt;p.length() &amp;&amp; text.charAt(i+j)==p.charAt(j)) j++;
+ if(j==p.length()) System.out.println(i);
+}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: text=BANANA, pattern=ANA</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 1
+3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(nm)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-30">
+          <div class="exercise-top"><span class="number">Exercise 30</span><span class="level">Java · Worked example</span></div>
+          <h3>Count substring occurrences</h3>
+          <p class="eli"><strong>ELI10:</strong> Check every possible starting position and count full matches, including overlapping matches.</p>
+          <h4>Java program</h4>
+          <pre><code>String t=&quot;aaaa&quot;, p=&quot;aa&quot;; int count=0;
+for(int i=0;i&lt;=t.length()-p.length();i++)
+ if(t.substring(i,i+p.length()).equals(p)) count++;
+System.out.println(count);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: aaaa, pattern aa</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(nm) with substring creation</span><span><b>Space:</b> O(m) temporary</span></div>
+        </article>
+        <article class="exercise" id="exercise-31">
+          <div class="exercise-top"><span class="number">Exercise 31</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest subarray with sum K (positive values) brute force</h3>
+          <p class="eli"><strong>ELI10:</strong> Try each starting point and extend the end, adding values until the sum reaches K or passes it.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,1,1,1}; int k=3, best=0;
+for(int i=0;i&lt;a.length;i++) {
+ int sum=0;
+ for(int j=i;j&lt;a.length;j++) { sum+=a[j]; if(sum==k) best=Math.max(best,j-i+1); }
+}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: [1,2,1,1,1], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-32">
+          <div class="exercise-top"><span class="number">Exercise 32</span><span class="level">Java · Worked example</span></div>
+          <h3>Analyse nested loops</h3>
+          <p class="eli"><strong>ELI10:</strong> Count how many times the inner work runs as input size grows.</p>
+          <h4>Java program</h4>
+          <pre><code>int n=4, checks=0;
+for(int i=0;i&lt;n;i++)
+ for(int j=0;j&lt;n;j++) checks++;
+System.out.println(checks);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Input: n=4</pre></div>
+            <div><h4>Expected output</h4><pre>Output: 16 comparisons; growth is n × n</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article></section><section class="module" id="module-4"><div class="module-heading"><span>MODULE 04</span><h2>Two-Pointer Technique</h2><p>12 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-33">
+          <div class="exercise-top"><span class="number">Exercise 33</span><span class="level">Java · Worked example</span></div>
+          <h3>Reverse an array with two pointers</h3>
+          <p class="eli"><strong>ELI10:</strong> Use one pointer at the start and one at the end; swap and move inward.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,3,4,5}; int l=0,r=a.length-1;
+while(l&lt;r){int t=a[l];a[l]=a[r];a[r]=t;l++;r--;}
+System.out.println(Arrays.toString(a));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,3,4,5]</pre></div>
+            <div><h4>Expected output</h4><pre>[5,4,3,2,1]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-34">
+          <div class="exercise-top"><span class="number">Exercise 34</span><span class="level">Java · Worked example</span></div>
+          <h3>Palindrome using two pointers</h3>
+          <p class="eli"><strong>ELI10:</strong> Compare outside characters. If every pair matches, the string reads the same both ways.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;level&quot;; int l=0,r=s.length()-1; boolean ok=true;
+while(l&lt;r){if(s.charAt(l)!=s.charAt(r)){ok=false;break;} l++;r--;}
+System.out.println(ok);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>level</pre></div>
+            <div><h4>Expected output</h4><pre>true</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-35">
+          <div class="exercise-top"><span class="number">Exercise 35</span><span class="level">Java · Worked example</span></div>
+          <h3>Pair sum in sorted array</h3>
+          <p class="eli"><strong>ELI10:</strong> Compare the smallest and largest remaining values. Move the pointer that can improve the sum.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,4,6,8}; int target=10,l=0,r=a.length-1;
+while(l&lt;r){int sum=a[l]+a[r]; if(sum==target){System.out.println(a[l]+&quot; &quot;+a[r]);break;} if(sum&lt;target)l++;else r--;}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,4,6,8], target=10</pre></div>
+            <div><h4>Expected output</h4><pre>2 8</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-36">
+          <div class="exercise-top"><span class="number">Exercise 36</span><span class="level">Java · Worked example</span></div>
+          <h3>All pairs with target in sorted array</h3>
+          <p class="eli"><strong>ELI10:</strong> When a pair matches, record it and move both pointers; otherwise move one pointer.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,3,4,5,6,7}; int target=8,l=0,r=a.length-1;
+while(l&lt;r){int sum=a[l]+a[r]; if(sum==target){System.out.println(a[l]+&quot; &quot;+a[r]);l++;r--;}else if(sum&lt;target)l++;else r--;}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,3,4,5,6,7], target=8</pre></div>
+            <div><h4>Expected output</h4><pre>1 7
+2 6
+3 5</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-37">
+          <div class="exercise-top"><span class="number">Exercise 37</span><span class="level">Java · Worked example</span></div>
+          <h3>Remove duplicates from sorted array</h3>
+          <p class="eli"><strong>ELI10:</strong> Keep a write pointer for the next unique value. Copy only when the value changes.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,1,2,2,3}; int k=0;
+for(int x:a) if(k==0 || x!=a[k-1]) a[k++]=x;
+System.out.println(Arrays.toString(Arrays.copyOf(a,k)));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,1,2,2,3]</pre></div>
+            <div><h4>Expected output</h4><pre>[1,2,3]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1) extra</span></div>
+        </article>
+        <article class="exercise" id="exercise-38">
+          <div class="exercise-top"><span class="number">Exercise 38</span><span class="level">Java · Worked example</span></div>
+          <h3>Move zeros to end</h3>
+          <p class="eli"><strong>ELI10:</strong> Copy non-zero values forward, then fill remaining positions with zero.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={0,1,0,3,12}; int k=0;
+for(int x:a) if(x!=0) a[k++]=x;
+while(k&lt;a.length) a[k++]=0;
+System.out.println(Arrays.toString(a));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[0,1,0,3,12]</pre></div>
+            <div><h4>Expected output</h4><pre>[1,3,12,0,0]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-39">
+          <div class="exercise-top"><span class="number">Exercise 39</span><span class="level">Java · Worked example</span></div>
+          <h3>Move negatives to beginning</h3>
+          <p class="eli"><strong>ELI10:</strong> Use two pointers from opposite ends and swap when a non-negative is on the left and a negative is on the right.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={3,-1,4,-2,0}; int l=0,r=a.length-1;
+while(l&lt;=r){if(a[l]&lt;0)l++;else if(a[r]&gt;=0)r--;else{int t=a[l];a[l]=a[r];a[r]=t;l++;r--;}}
+System.out.println(Arrays.toString(a));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[3,-1,4,-2,0]</pre></div>
+            <div><h4>Expected output</h4><pre>One valid output: [-2,-1,4,3,0]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-40">
+          <div class="exercise-top"><span class="number">Exercise 40</span><span class="level">Java · Worked example</span></div>
+          <h3>Partition zeros and ones</h3>
+          <p class="eli"><strong>ELI10:</strong> Put a left pointer on the next zero slot and a right pointer on the next one slot; swap misplaced values.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,0,1,0,0,1}; int l=0,r=a.length-1;
+while(l&lt;r){if(a[l]==0)l++;else if(a[r]==1)r--;else{a[l]=0;a[r]=1;l++;r--;}}
+System.out.println(Arrays.toString(a));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,0,1,0,0,1]</pre></div>
+            <div><h4>Expected output</h4><pre>[0,0,0,1,1,1]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-41">
+          <div class="exercise-top"><span class="number">Exercise 41</span><span class="level">Java · Worked example</span></div>
+          <h3>Merge two sorted arrays</h3>
+          <p class="eli"><strong>ELI10:</strong> Compare the front values from both arrays and copy the smaller one to the result.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={10,20,30}, b={15,25,35}; int[] c=new int[a.length+b.length];
+int i=0,j=0,k=0;
+while(i&lt;a.length &amp;&amp; j&lt;b.length) c[k++]=(a[i]&lt;=b[j])?a[i++]:b[j++];
+while(i&lt;a.length)c[k++]=a[i++];
+while(j&lt;b.length)c[k++]=b[j++];
+System.out.println(Arrays.toString(c));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[10,20,30] and [15,25,35]</pre></div>
+            <div><h4>Expected output</h4><pre>[10,15,20,25,30,35]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+m)</span><span><b>Space:</b> O(n+m)</span></div>
+        </article>
+        <article class="exercise" id="exercise-42">
+          <div class="exercise-top"><span class="number">Exercise 42</span><span class="level">Java · Worked example</span></div>
+          <h3>Intersection of sorted arrays</h3>
+          <p class="eli"><strong>ELI10:</strong> Walk through both sorted arrays. Equal values belong to the intersection.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,2,4,6},b={2,2,3,6}; int i=0,j=0;
+while(i&lt;a.length &amp;&amp; j&lt;b.length){if(a[i]==b[j]){System.out.println(a[i]);i++;j++;}else if(a[i]&lt;b[j])i++;else j++;}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,2,4,6] and [2,2,3,6]</pre></div>
+            <div><h4>Expected output</h4><pre>2
+2
+6</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+m)</span><span><b>Space:</b> O(1) excluding output</span></div>
+        </article>
+        <article class="exercise" id="exercise-43">
+          <div class="exercise-top"><span class="number">Exercise 43</span><span class="level">Java · Worked example</span></div>
+          <h3>Union of sorted arrays</h3>
+          <p class="eli"><strong>ELI10:</strong> Merge both arrays but print a value only when it differs from the last printed value.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,4},b={2,3,4,5}; int i=0,j=0,last=Integer.MIN_VALUE;
+while(i&lt;a.length || j&lt;b.length){int x;
+ if(j==b.length || (i&lt;a.length &amp;&amp; a[i]&lt;b[j])) x=a[i++];
+ else if(i==a.length || b[j]&lt;a[i]) x=b[j++];
+ else {x=a[i];i++;j++;}
+ if(x!=last){System.out.print(x+&quot; &quot;);last=x;}}
+</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,4] and [2,3,4,5]</pre></div>
+            <div><h4>Expected output</h4><pre>1 2 3 4 5</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+m)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-44">
+          <div class="exercise-top"><span class="number">Exercise 44</span><span class="level">Java · Worked example</span></div>
+          <h3>Compare brute force and two-pointer pair sum</h3>
+          <p class="eli"><strong>ELI10:</strong> Brute force checks every pair. If the array is sorted, two pointers can scan once.</p>
+          <h4>Java program</h4>
+          <pre><code>// Brute force: two nested loops -&gt; O(n^2)
+// Sorted two-pointer method:
+int[] a={1,2,4,6,8}; int target=10,l=0,r=a.length-1;
+while(l&lt;r){int s=a[l]+a[r]; if(s==target){System.out.println(&quot;Found&quot;);break;} if(s&lt;target)l++;else r--;}
+</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Sorted array [1,2,4,6,8], target=10</pre></div>
+            <div><h4>Expected output</h4><pre>Found; brute force O(n²), two pointers O(n)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²) vs O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article></section><section class="module" id="module-5"><div class="module-heading"><span>MODULE 05</span><h2>Sliding Window Technique</h2><p>10 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-45">
+          <div class="exercise-top"><span class="number">Exercise 45</span><span class="level">Java · Worked example</span></div>
+          <h3>Sum of every subarray of size K</h3>
+          <p class="eli"><strong>ELI10:</strong> Start with the first K values, then slide one step: remove the old left value and add the new right value.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,1,5,1,3,2}; int k=3,sum=0;
+for(int i=0;i&lt;k;i++)sum+=a[i];
+System.out.print(sum+&quot; &quot;);
+for(int i=k;i&lt;a.length;i++){sum+=a[i]-a[i-k];System.out.print(sum+&quot; &quot;);}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,1,5,1,3,2], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>8 7 9 6</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-46">
+          <div class="exercise-top"><span class="number">Exercise 46</span><span class="level">Java · Worked example</span></div>
+          <h3>Maximum sum of size K</h3>
+          <p class="eli"><strong>ELI10:</strong> Keep the current window sum and remember the largest sum seen.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,1,5,1,3,2}; int k=3,sum=0;
+for(int i=0;i&lt;k;i++)sum+=a[i]; int best=sum;
+for(int i=k;i&lt;a.length;i++){sum+=a[i]-a[i-k];best=Math.max(best,sum);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,1,5,1,3,2], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>9</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-47">
+          <div class="exercise-top"><span class="number">Exercise 47</span><span class="level">Java · Worked example</span></div>
+          <h3>Minimum sum of size K</h3>
+          <p class="eli"><strong>ELI10:</strong> Same sliding idea, but remember the smallest window sum.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,1,5,1,3,2}; int k=3,sum=0;
+for(int i=0;i&lt;k;i++)sum+=a[i]; int best=sum;
+for(int i=k;i&lt;a.length;i++){sum+=a[i]-a[i-k];best=Math.min(best,sum);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,1,5,1,3,2], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>6</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-48">
+          <div class="exercise-top"><span class="number">Exercise 48</span><span class="level">Java · Worked example</span></div>
+          <h3>Average of every window size K</h3>
+          <p class="eli"><strong>ELI10:</strong> Calculate each window sum and divide by K.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,4,6,8}; int k=2,sum=0;
+for(int i=0;i&lt;k;i++)sum+=a[i];
+System.out.print((double)sum/k+&quot; &quot;);
+for(int i=k;i&lt;a.length;i++){sum+=a[i]-a[i-k];System.out.print((double)sum/k+&quot; &quot;);}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,4,6,8], K=2</pre></div>
+            <div><h4>Expected output</h4><pre>3.0 5.0 7.0</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-49">
+          <div class="exercise-top"><span class="number">Exercise 49</span><span class="level">Java · Worked example</span></div>
+          <h3>First negative number in each window</h3>
+          <p class="eli"><strong>ELI10:</strong> For each window, scan its K positions and stop at the first negative. This is a simple baseline.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={12,-1,-7,8,-15,30,16,28}; int k=3;
+for(int i=0;i&lt;=a.length-k;i++){int ans=0;
+ for(int j=i;j&lt;i+k;j++)if(a[j]&lt;0){ans=a[j];break;}
+ System.out.print(ans+&quot; &quot;);}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[12,-1,-7,8,-15,30,16,28], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>-1 -1 -7 -15 -15 0</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(nk)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-50">
+          <div class="exercise-top"><span class="number">Exercise 50</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest positive-number subarray with sum &lt;= K</h3>
+          <p class="eli"><strong>ELI10:</strong> Expand the right edge. If the sum becomes too large, move the left edge forward.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,1,1,1}; int k=4,left=0,sum=0,best=0;
+for(int right=0;right&lt;a.length;right++){sum+=a[right];
+ while(sum&gt;k){sum-=a[left++];}
+ best=Math.max(best,right-left+1);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,1,1,1], K=4</pre></div>
+            <div><h4>Expected output</h4><pre>3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-51">
+          <div class="exercise-top"><span class="number">Exercise 51</span><span class="level">Java · Worked example</span></div>
+          <h3>Smallest positive subarray sum &gt;= K</h3>
+          <p class="eli"><strong>ELI10:</strong> Grow the window until it reaches K, then shrink from the left to make it as short as possible.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,3,1,2,4,3}; int k=7,left=0,sum=0,best=Integer.MAX_VALUE;
+for(int right=0;right&lt;a.length;right++){sum+=a[right];
+ while(sum&gt;=k){best=Math.min(best,right-left+1);sum-=a[left++];}}
+System.out.println(best==Integer.MAX_VALUE?0:best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,3,1,2,4,3], K=7</pre></div>
+            <div><h4>Expected output</h4><pre>2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-52">
+          <div class="exercise-top"><span class="number">Exercise 52</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest substring without repeating characters</h3>
+          <p class="eli"><strong>ELI10:</strong> Use a moving window. If a character repeats inside it, move the left edge past its earlier copy.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;abcabcbb&quot;; int left=0,best=0;
+Map&lt;Character,Integer&gt; last=new HashMap&lt;&gt;();
+for(int right=0;right&lt;s.length();right++){char ch=s.charAt(right);
+ if(last.containsKey(ch)) left=Math.max(left,last.get(ch)+1);
+ last.put(ch,right); best=Math.max(best,right-left+1);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>abcabcbb</pre></div>
+            <div><h4>Expected output</h4><pre>3 (abc)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-53">
+          <div class="exercise-top"><span class="number">Exercise 53</span><span class="level">Java · Worked example</span></div>
+          <h3>Maximum vowels in substring of length K</h3>
+          <p class="eli"><strong>ELI10:</strong> Count vowels in the first window, then update the count as the window slides.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;abciiidef&quot;; int k=3,count=0,best=0;
+for(int i=0;i&lt;k;i++)if(&quot;aeiou&quot;.indexOf(s.charAt(i))&gt;=0)count++;
+best=count;
+for(int i=k;i&lt;s.length();i++){if(&quot;aeiou&quot;.indexOf(s.charAt(i-k))&gt;=0)count--;
+ if(&quot;aeiou&quot;.indexOf(s.charAt(i))&gt;=0)count++; best=Math.max(best,count);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>s=abciiidef, K=3</pre></div>
+            <div><h4>Expected output</h4><pre>3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-54">
+          <div class="exercise-top"><span class="number">Exercise 54</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest run of 1s after flipping at most K zeros</h3>
+          <p class="eli"><strong>ELI10:</strong> Keep a window containing at most K zeros. Shrink it when too many zeros enter.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,1,0,0,1,1,1,0}; int k=1,left=0,zeros=0,best=0;
+for(int right=0;right&lt;a.length;right++){if(a[right]==0)zeros++;
+ while(zeros&gt;k){if(a[left++]==0)zeros--;}
+ best=Math.max(best,right-left+1);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,1,0,0,1,1,1,0], K=1</pre></div>
+            <div><h4>Expected output</h4><pre>4</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article></section><section class="module" id="module-6"><div class="module-heading"><span>MODULE 06</span><h2>Prefix Sums and Difference Arrays</h2><p>10 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-55">
+          <div class="exercise-top"><span class="number">Exercise 55</span><span class="level">Java · Worked example</span></div>
+          <h3>Build a prefix sum array</h3>
+          <p class="eli"><strong>ELI10:</strong> Each prefix value means the total from the beginning up to that position.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,4,1,3}; int[] p=new int[a.length];
+p[0]=a[0];
+for(int i=1;i&lt;a.length;i++)p[i]=p[i-1]+a[i];
+System.out.println(Arrays.toString(p));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,4,1,3]</pre></div>
+            <div><h4>Expected output</h4><pre>[2,6,7,10]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-56">
+          <div class="exercise-top"><span class="number">Exercise 56</span><span class="level">Java · Worked example</span></div>
+          <h3>Range sum with prefix sums</h3>
+          <p class="eli"><strong>ELI10:</strong> Subtract the total before L from the total up to R.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,4,1,3}; int[] p={2,6,7,10};
+int L=1,R=3;
+int sum=p[R]-(L==0?0:p[L-1]);
+System.out.println(sum);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>array [2,4,1,3], L=1, R=3 (inclusive)</pre></div>
+            <div><h4>Expected output</h4><pre>8</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(1) per query after O(n) build</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-57">
+          <div class="exercise-top"><span class="number">Exercise 57</span><span class="level">Java · Worked example</span></div>
+          <h3>Answer multiple range-sum queries</h3>
+          <p class="eli"><strong>ELI10:</strong> Build prefix sums once. Every query then needs one subtraction.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,3,4,5}; int[] p=new int[a.length];
+for(int i=0;i&lt;a.length;i++)p[i]=a[i]+(i==0?0:p[i-1]);
+int[][] q={{0,2},{1,3},{2,4}};
+for(int[] x:q)System.out.println(p[x[1]]-(x[0]==0?0:p[x[0]-1]));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,3,4,5], queries [0,2], [1,3], [2,4]</pre></div>
+            <div><h4>Expected output</h4><pre>6
+9
+12</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+q)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-58">
+          <div class="exercise-top"><span class="number">Exercise 58</span><span class="level">Java · Worked example</span></div>
+          <h3>Sum of all subarrays using prefix sums</h3>
+          <p class="eli"><strong>ELI10:</strong> For each start/end pair, use prefix subtraction instead of adding every item again.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,3}; int[] p=new int[a.length+1];
+for(int i=0;i&lt;a.length;i++)p[i+1]=p[i]+a[i];
+int total=0;
+for(int l=0;l&lt;a.length;l++)for(int r=l;r&lt;a.length;r++)total+=p[r+1]-p[l];
+System.out.println(total);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,3]</pre></div>
+            <div><h4>Expected output</h4><pre>20</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²) to enumerate all subarrays</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-59">
+          <div class="exercise-top"><span class="number">Exercise 59</span><span class="level">Java · Worked example</span></div>
+          <h3>Equilibrium index</h3>
+          <p class="eli"><strong>ELI10:</strong> At an equilibrium position, sum on the left equals sum on the right.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,3,5,2,2}; int total=0,left=0;
+for(int x:a)total+=x;
+for(int i=0;i&lt;a.length;i++){total-=a[i];if(left==total){System.out.println(i);break;}left+=a[i];}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,3,5,2,2]</pre></div>
+            <div><h4>Expected output</h4><pre>2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-60">
+          <div class="exercise-top"><span class="number">Exercise 60</span><span class="level">Java · Worked example</span></div>
+          <h3>Pivot index</h3>
+          <p class="eli"><strong>ELI10:</strong> Find an index where the sum before it equals the sum after it.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,7,3,6,5,6}; int total=0,left=0;
+for(int x:a)total+=x;
+for(int i=0;i&lt;a.length;i++){if(left==total-left-a[i]){System.out.println(i);break;}left+=a[i];}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,7,3,6,5,6]</pre></div>
+            <div><h4>Expected output</h4><pre>3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-61">
+          <div class="exercise-top"><span class="number">Exercise 61</span><span class="level">Java · Worked example</span></div>
+          <h3>Count subarrays with given sum using prefix sums</h3>
+          <p class="eli"><strong>ELI10:</strong> A previous prefix is useful if currentPrefix - previousPrefix equals K.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,1,1}; int k=2,sum=0,count=0;
+Map&lt;Integer,Integer&gt; seen=new HashMap&lt;&gt;(); seen.put(0,1);
+for(int x:a){sum+=x;count+=seen.getOrDefault(sum-k,0);seen.put(sum,seen.getOrDefault(sum,0)+1);}
+System.out.println(count);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,1,1], K=2</pre></div>
+            <div><h4>Expected output</h4><pre>2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-62">
+          <div class="exercise-top"><span class="number">Exercise 62</span><span class="level">Java · Worked example</span></div>
+          <h3>2D prefix-sum matrix</h3>
+          <p class="eli"><strong>ELI10:</strong> Each cell stores the sum of the rectangle from the top-left corner to that cell.</p>
+          <h4>Java program</h4>
+          <pre><code>int[][] a={{1,2},{3,4}}; int r=2,c=2; int[][] p=new int[r+1][c+1];
+for(int i=1;i&lt;=r;i++)for(int j=1;j&lt;=c;j++)
+ p[i][j]=a[i-1][j-1]+p[i-1][j]+p[i][j-1]-p[i-1][j-1];
+System.out.println(p[2][2]);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[[1,2],[3,4]]</pre></div>
+            <div><h4>Expected output</h4><pre>10 (sum of all four cells)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(rows × cols)</span><span><b>Space:</b> O(rows × cols)</span></div>
+        </article>
+        <article class="exercise" id="exercise-63">
+          <div class="exercise-top"><span class="number">Exercise 63</span><span class="level">Java · Worked example</span></div>
+          <h3>Difference array for range increments</h3>
+          <p class="eli"><strong>ELI10:</strong> Mark where an increment starts and where it stops. One final running sum applies all changes.</p>
+          <h4>Java program</h4>
+          <pre><code>int n=5; int[] diff=new int[n+1];
+int L=1,R=3,add=2; diff[L]+=add; if(R+1&lt;n)diff[R+1]-=add;
+int run=0; for(int i=0;i&lt;n;i++){run+=diff[i];System.out.print(run+&quot; &quot;);}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>n=5, add 2 to indices 1..3</pre></div>
+            <div><h4>Expected output</h4><pre>0 2 2 2 0</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+q)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-64">
+          <div class="exercise-top"><span class="number">Exercise 64</span><span class="level">Java · Worked example</span></div>
+          <h3>Compare repeated range sums and prefix sums</h3>
+          <p class="eli"><strong>ELI10:</strong> Without prefix sums, each query scans its range. With prefix sums, build once and answer quickly.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,4,1,3}; int[] p={2,6,7,10};
+int L=1,R=3;
+int fast=p[R]-p[L-1];
+int slow=0;for(int i=L;i&lt;=R;i++)slow+=a[i];
+System.out.println(&quot;scan=&quot;+slow+&quot;, prefix=&quot;+fast);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,4,1,3], range 1..3</pre></div>
+            <div><h4>Expected output</h4><pre>scan=8, prefix=8</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> Scan O(range length); prefix query O(1)</span><span><b>Space:</b> Prefix storage O(n)</span></div>
+        </article></section><section class="module" id="module-7"><div class="module-heading"><span>MODULE 07</span><h2>Hash Maps with Array Patterns</h2><p>10 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-65">
+          <div class="exercise-top"><span class="number">Exercise 65</span><span class="level">Java · Worked example</span></div>
+          <h3>Frequency of each array element</h3>
+          <p class="eli"><strong>ELI10:</strong> Use each number as a key and the number of appearances as its value.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,3,2,5,3,2}; Map&lt;Integer,Integer&gt; f=new LinkedHashMap&lt;&gt;();
+for(int x:a)f.put(x,f.getOrDefault(x,0)+1);
+System.out.println(f);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,3,2,5,3,2]</pre></div>
+            <div><h4>Expected output</h4><pre>{2=3, 3=2, 5=1}</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-66">
+          <div class="exercise-top"><span class="number">Exercise 66</span><span class="level">Java · Worked example</span></div>
+          <h3>Find duplicates using HashMap</h3>
+          <p class="eli"><strong>ELI10:</strong> Count values, then report values whose count is more than one.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={4,2,4,3,2}; Map&lt;Integer,Integer&gt; f=new LinkedHashMap&lt;&gt;();
+for(int x:a)f.put(x,f.getOrDefault(x,0)+1);
+for(int x:f.keySet())if(f.get(x)&gt;1)System.out.println(x);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[4,2,4,3,2]</pre></div>
+            <div><h4>Expected output</h4><pre>4
+2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-67">
+          <div class="exercise-top"><span class="number">Exercise 67</span><span class="level">Java · Worked example</span></div>
+          <h3>First repeating element</h3>
+          <p class="eli"><strong>ELI10:</strong> Scan from left to right and use a set to see whether a value has appeared already.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={10,5,3,4,3,5,6}; Set&lt;Integer&gt; seen=new HashSet&lt;&gt;(); int ans=-1;
+for(int x:a)if(!seen.add(x)){ans=x;break;}
+System.out.println(ans);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[10,5,3,4,3,5,6]</pre></div>
+            <div><h4>Expected output</h4><pre>3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-68">
+          <div class="exercise-top"><span class="number">Exercise 68</span><span class="level">Java · Worked example</span></div>
+          <h3>First non-repeating array element</h3>
+          <p class="eli"><strong>ELI10:</strong> Count all values, then find the first value whose count is one.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={4,5,1,2,1,4}; Map&lt;Integer,Integer&gt; f=new HashMap&lt;&gt;();
+for(int x:a)f.put(x,f.getOrDefault(x,0)+1);
+for(int x:a)if(f.get(x)==1){System.out.println(x);break;}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[4,5,1,2,1,4]</pre></div>
+            <div><h4>Expected output</h4><pre>5</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-69">
+          <div class="exercise-top"><span class="number">Exercise 69</span><span class="level">Java · Worked example</span></div>
+          <h3>Two Sum using HashMap</h3>
+          <p class="eli"><strong>ELI10:</strong> For each number, ask whether its partner (target minus this number) has appeared before.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,7,11,15}; int target=9; Map&lt;Integer,Integer&gt; seen=new HashMap&lt;&gt;();
+for(int i=0;i&lt;a.length;i++){int need=target-a[i];
+ if(seen.containsKey(need)){System.out.println(seen.get(need)+&quot; &quot;+i);break;}
+ seen.put(a[i],i);}
+</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,7,11,15], target=9</pre></div>
+            <div><h4>Expected output</h4><pre>indices 0 1</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-70">
+          <div class="exercise-top"><span class="number">Exercise 70</span><span class="level">Java · Worked example</span></div>
+          <h3>Two values with difference K using HashSet</h3>
+          <p class="eli"><strong>ELI10:</strong> For each value, check whether value-K or value+K is already in the set.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,5,3,4,2}; int k=2; Set&lt;Integer&gt; s=new HashSet&lt;&gt;();
+for(int x:a){if(s.contains(x-k)||s.contains(x+k))System.out.println(x);s.add(x);}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,5,3,4,2], K=2</pre></div>
+            <div><h4>Expected output</h4><pre>Values with a matching partner are reported</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-71">
+          <div class="exercise-top"><span class="number">Exercise 71</span><span class="level">Java · Worked example</span></div>
+          <h3>Count pairs with target sum using HashMap</h3>
+          <p class="eli"><strong>ELI10:</strong> Keep counts of earlier numbers. Each new value pairs with all earlier complements.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,5,7,-1,5}; int target=6,count=0; Map&lt;Integer,Integer&gt; f=new HashMap&lt;&gt;();
+for(int x:a){count+=f.getOrDefault(target-x,0);f.put(x,f.getOrDefault(x,0)+1);}
+System.out.println(count);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,5,7,-1,5], target=6</pre></div>
+            <div><h4>Expected output</h4><pre>3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-72">
+          <div class="exercise-top"><span class="number">Exercise 72</span><span class="level">Java · Worked example</span></div>
+          <h3>Majority element</h3>
+          <p class="eli"><strong>ELI10:</strong> A majority appears more than half the time. Count each value and check its frequency.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,2,1,2,3,2,2}; Map&lt;Integer,Integer&gt; f=new HashMap&lt;&gt;();
+for(int x:a)f.put(x,f.getOrDefault(x,0)+1);
+for(int x:f.keySet())if(f.get(x)&gt;a.length/2){System.out.println(x);break;}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,2,1,2,3,2,2]</pre></div>
+            <div><h4>Expected output</h4><pre>2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-73">
+          <div class="exercise-top"><span class="number">Exercise 73</span><span class="level">Java · Worked example</span></div>
+          <h3>Subarray sum equals K</h3>
+          <p class="eli"><strong>ELI10:</strong> Use prefix sums. A past prefix of sum current-K tells us a subarray ending here has sum K.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,3}; int k=3,sum=0,count=0; Map&lt;Integer,Integer&gt; f=new HashMap&lt;&gt;();f.put(0,1);
+for(int x:a){sum+=x;count+=f.getOrDefault(sum-k,0);f.put(sum,f.getOrDefault(sum,0)+1);}
+System.out.println(count);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,3], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-74">
+          <div class="exercise-top"><span class="number">Exercise 74</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest subarray sum equals K</h3>
+          <p class="eli"><strong>ELI10:</strong> Store the earliest index for each prefix sum. The earliest index gives the longest range.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,-1,5,-2,3}; int k=3,sum=0,best=0; Map&lt;Integer,Integer&gt; first=new HashMap&lt;&gt;(); first.put(0,-1);
+for(int i=0;i&lt;a.length;i++){sum+=a[i];if(first.containsKey(sum-k))best=Math.max(best,i-first.get(sum-k));first.putIfAbsent(sum,i);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,-1,5,-2,3], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>4</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article></section><section class="module" id="module-8"><div class="module-heading"><span>MODULE 08</span><h2>String Problem-Solving Patterns</h2><p>10 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-75">
+          <div class="exercise-top"><span class="number">Exercise 75</span><span class="level">Java · Worked example</span></div>
+          <h3>Palindrome with two pointers</h3>
+          <p class="eli"><strong>ELI10:</strong> Compare the first and last characters, then move inward.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;madam&quot;; int l=0,r=s.length()-1; boolean ok=true;
+while(l&lt;r){if(s.charAt(l++)!=s.charAt(r--)){ok=false;break;}}
+System.out.println(ok);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>madam</pre></div>
+            <div><h4>Expected output</h4><pre>true</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-76">
+          <div class="exercise-top"><span class="number">Exercise 76</span><span class="level">Java · Worked example</span></div>
+          <h3>Anagram detection</h3>
+          <p class="eli"><strong>ELI10:</strong> Two words are anagrams if their character counts match. Count one and subtract the other.</p>
+          <h4>Java program</h4>
+          <pre><code>String a=&quot;listen&quot;,b=&quot;silent&quot;; int[] f=new int[26];
+for(char c:a.toLowerCase().toCharArray())f[c-&#x27;a&#x27;]++;
+for(char c:b.toLowerCase().toCharArray())f[c-&#x27;a&#x27;]--;
+boolean ok=true;for(int x:f)if(x!=0)ok=false;
+System.out.println(ok);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>listen, silent</pre></div>
+            <div><h4>Expected output</h4><pre>true</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+m)</span><span><b>Space:</b> O(1) for 26 letters</span></div>
+        </article>
+        <article class="exercise" id="exercise-77">
+          <div class="exercise-top"><span class="number">Exercise 77</span><span class="level">Java · Worked example</span></div>
+          <h3>Repeating characters</h3>
+          <p class="eli"><strong>ELI10:</strong> Count characters, then print those with a count greater than one.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;programming&quot;; Map&lt;Character,Integer&gt; f=new LinkedHashMap&lt;&gt;();
+for(char c:s.toCharArray())f.put(c,f.getOrDefault(c,0)+1);
+for(char c:f.keySet())if(f.get(c)&gt;1)System.out.println(c+&quot;=&quot;+f.get(c));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>programming</pre></div>
+            <div><h4>Expected output</h4><pre>r=2, g=2, m=2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-78">
+          <div class="exercise-top"><span class="number">Exercise 78</span><span class="level">Java · Worked example</span></div>
+          <h3>First non-repeating character</h3>
+          <p class="eli"><strong>ELI10:</strong> Count characters, then revisit the string in original order.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;swiss&quot;; Map&lt;Character,Integer&gt; f=new HashMap&lt;&gt;();
+for(char c:s.toCharArray())f.put(c,f.getOrDefault(c,0)+1);
+for(char c:s.toCharArray())if(f.get(c)==1){System.out.println(c);break;}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>swiss</pre></div>
+            <div><h4>Expected output</h4><pre>w</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-79">
+          <div class="exercise-top"><span class="number">Exercise 79</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest common prefix</h3>
+          <p class="eli"><strong>ELI10:</strong> Compare characters at each position across all words until one differs.</p>
+          <h4>Java program</h4>
+          <pre><code>String[] a={&quot;flower&quot;,&quot;flow&quot;,&quot;flight&quot;}; String p=a[0];
+for(int i=1;i&lt;a.length;i++)while(!a[i].startsWith(p))p=p.substring(0,p.length()-1);
+System.out.println(p);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>flower, flow, flight</pre></div>
+            <div><h4>Expected output</h4><pre>fl</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(total characters) approximately</span><span><b>Space:</b> O(1) extra excluding result</span></div>
+        </article>
+        <article class="exercise" id="exercise-80">
+          <div class="exercise-top"><span class="number">Exercise 80</span><span class="level">Java · Worked example</span></div>
+          <h3>All pattern occurrences</h3>
+          <p class="eli"><strong>ELI10:</strong> Try every possible starting location and compare the pattern.</p>
+          <h4>Java program</h4>
+          <pre><code>String t=&quot;ABABABA&quot;,p=&quot;ABA&quot;;
+for(int i=0;i&lt;=t.length()-p.length();i++)if(t.startsWith(p,i))System.out.println(i);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>text=ABABABA, pattern=ABA</pre></div>
+            <div><h4>Expected output</h4><pre>0
+2
+4</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(nm) worst case</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-81">
+          <div class="exercise-top"><span class="number">Exercise 81</span><span class="level">Java · Worked example</span></div>
+          <h3>Replace spaces with hyphens using StringBuilder</h3>
+          <p class="eli"><strong>ELI10:</strong> Build a new changeable string, adding a hyphen whenever the original has a space.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;Java is fun&quot;; StringBuilder out=new StringBuilder();
+for(char c:s.toCharArray())out.append(c==&#x27; &#x27;?&#x27; - &#x27;.trim():String.valueOf(c));
+System.out.println(out);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Java is fun</pre></div>
+            <div><h4>Expected output</h4><pre>Java-is-fun</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-82">
+          <div class="exercise-top"><span class="number">Exercise 82</span><span class="level">Java · Worked example</span></div>
+          <h3>Remove duplicate characters</h3>
+          <p class="eli"><strong>ELI10:</strong> Keep a set of characters already used; append a character only the first time.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;banana&quot;; Set&lt;Character&gt; seen=new HashSet&lt;&gt;(); StringBuilder out=new StringBuilder();
+for(char c:s.toCharArray())if(seen.add(c))out.append(c);
+System.out.println(out);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>banana</pre></div>
+            <div><h4>Expected output</h4><pre>ban</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-83">
+          <div class="exercise-top"><span class="number">Exercise 83</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest substring without repeats</h3>
+          <p class="eli"><strong>ELI10:</strong> Move the left edge after a repeated character; keep the largest window length.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;pwwkew&quot;; Map&lt;Character,Integer&gt; last=new HashMap&lt;&gt;(); int l=0,best=0;
+for(int r=0;r&lt;s.length();r++){char c=s.charAt(r);if(last.containsKey(c))l=Math.max(l,last.get(c)+1);last.put(c,r);best=Math.max(best,r-l+1);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>pwwkew</pre></div>
+            <div><h4>Expected output</h4><pre>3</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-84">
+          <div class="exercise-top"><span class="number">Exercise 84</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest palindromic substring</h3>
+          <p class="eli"><strong>ELI10:</strong> Treat each character and each gap as a possible centre; expand while both sides match.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;babad&quot;; int start=0,best=0;
+for(int c=0;c&lt;s.length();c++){
+ for(int type=0;type&lt;2;type++){int l=c,r=c+type;
+  while(l&gt;=0&amp;&amp;r&lt;s.length()&amp;&amp;s.charAt(l)==s.charAt(r)){if(r-l+1&gt;best){start=l;best=r-l+1;}l--;r++;}
+ }}
+System.out.println(s.substring(start,start+best));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>babad</pre></div>
+            <div><h4>Expected output</h4><pre>bab (or aba)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1) extra</span></div>
+        </article></section><section class="module" id="module-9"><div class="module-heading"><span>MODULE 09</span><h2>Pattern Selection and Complexity Analysis</h2><p>6 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-85">
+          <div class="exercise-top"><span class="number">Exercise 85</span><span class="level">Java · Worked example</span></div>
+          <h3>Compare Two Sum: brute force vs HashMap</h3>
+          <p class="eli"><strong>ELI10:</strong> Brute force checks every pair. Hashing remembers previous values so each new value can find its partner quickly.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,7,11,15}; int target=9; Map&lt;Integer,Integer&gt; seen=new HashMap&lt;&gt;();
+for(int i=0;i&lt;a.length;i++){int need=target-a[i];if(seen.containsKey(need)){System.out.println(&quot;Found at &quot;+seen.get(need)+&quot; and &quot;+i);break;}seen.put(a[i],i);}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,7,11,15], target=9</pre></div>
+            <div><h4>Expected output</h4><pre>Found at 0 and 1; brute force O(n²), HashMap O(n) average</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average optimized</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-86">
+          <div class="exercise-top"><span class="number">Exercise 86</span><span class="level">Java · Worked example</span></div>
+          <h3>Maximum subarray sum: brute force vs Kadane</h3>
+          <p class="eli"><strong>ELI10:</strong> Kadane&#x27;s idea: either extend the current winning stretch or start fresh at this number.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={-2,1,-3,4,-1,2,1,-5,4}; int current=a[0],best=a[0];
+for(int i=1;i&lt;a.length;i++){current=Math.max(a[i],current+a[i]);best=Math.max(best,current);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[-2,1,-3,4,-1,2,1,-5,4]</pre></div>
+            <div><h4>Expected output</h4><pre>6; brute force O(n²), Kadane O(n)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-87">
+          <div class="exercise-top"><span class="number">Exercise 87</span><span class="level">Java · Worked example</span></div>
+          <h3>Range sums: scan vs prefix sums</h3>
+          <p class="eli"><strong>ELI10:</strong> Build cumulative totals once. Then answer each range with one subtraction.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={2,4,1,3}; int[] p=new int[a.length];
+for(int i=0;i&lt;a.length;i++)p[i]=a[i]+(i==0?0:p[i-1]);
+int l=1,r=3;System.out.println(p[r]-p[l-1]);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[2,4,1,3], range 1..3</pre></div>
+            <div><h4>Expected output</h4><pre>8; scan costs O(range length), prefix query O(1)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+q)</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-88">
+          <div class="exercise-top"><span class="number">Exercise 88</span><span class="level">Java · Worked example</span></div>
+          <h3>Duplicate detection: nested loops vs HashSet</h3>
+          <p class="eli"><strong>ELI10:</strong> A set remembers what has already appeared. A repeated value is found immediately.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={4,1,7,1}; Set&lt;Integer&gt; seen=new HashSet&lt;&gt;(); boolean duplicate=false;
+for(int x:a)if(!seen.add(x)){duplicate=true;break;}
+System.out.println(duplicate);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[4,1,7,1]</pre></div>
+            <div><h4>Expected output</h4><pre>true; nested loops O(n²), HashSet O(n) average</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-89">
+          <div class="exercise-top"><span class="number">Exercise 89</span><span class="level">Java · Worked example</span></div>
+          <h3>Choose the right pattern from clues</h3>
+          <p class="eli"><strong>ELI10:</strong> Use sorted data for two pointers, contiguous windows for sliding window, many range queries for prefix sums, and fast lookups for hashing.</p>
+          <h4>Java program</h4>
+          <pre><code>String clue=&quot;sorted array; find pair sum&quot;;
+if(clue.contains(&quot;sorted&quot;)&amp;&amp;clue.contains(&quot;pair sum&quot;))System.out.println(&quot;Try two pointers&quot;);
+// Other clues: fixed window -&gt; sliding window; range queries -&gt; prefix sums; complement/frequency -&gt; HashMap</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Clue: sorted array; find pair sum</pre></div>
+            <div><h4>Expected output</h4><pre>Try two pointers</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(1) for this rule-based demonstration</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-90">
+          <div class="exercise-top"><span class="number">Exercise 90</span><span class="level">Java · Worked example</span></div>
+          <h3>Interview-style complete explanation</h3>
+          <p class="eli"><strong>ELI10:</strong> A good solution explains the idea, checks edge cases, traces an example, then states complexity.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,4,6,8}; int target=10; int l=0,r=a.length-1;
+while(l&lt;r){int sum=a[l]+a[r];if(sum==target){System.out.println(a[l]+&quot; + &quot;+a[r]+&quot; = &quot;+target);break;}if(sum&lt;target)l++;else r--;}
+// Explain: sorted input lets us discard one side each step.</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,4,6,8], target=10</pre></div>
+            <div><h4>Expected output</h4><pre>2 + 8 = 10</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article></section><section class="module" id="module-10"><div class="module-heading"><span>MODULE 10</span><h2>Advanced Challenge Problems</h2><p>10 worked exercises in this section</p></div>
+        <article class="exercise" id="exercise-91">
+          <div class="exercise-top"><span class="number">Exercise 91</span><span class="level">Java · Worked example</span></div>
+          <h3>Trapping Rain Water</h3>
+          <p class="eli"><strong>ELI10:</strong> At each position, water is limited by the shorter of the tallest wall on its left and right.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] h={0,1,0,2,1,0,1,3,2,1,2,1}; int l=0,r=h.length-1,lm=0,rm=0,water=0;
+while(l&lt;r){if(h[l]&lt;h[r]){lm=Math.max(lm,h[l]);water+=lm-h[l];l++;}else{rm=Math.max(rm,h[r]);water+=rm-h[r];r--;}}
+System.out.println(water);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[0,1,0,2,1,0,1,3,2,1,2,1]</pre></div>
+            <div><h4>Expected output</h4><pre>6</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-92">
+          <div class="exercise-top"><span class="number">Exercise 92</span><span class="level">Java · Worked example</span></div>
+          <h3>Container With Most Water</h3>
+          <p class="eli"><strong>ELI10:</strong> Choose two vertical lines. Area is width times the shorter height; move the shorter side inward.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] h={1,8,6,2,5,4,8,3,7}; int l=0,r=h.length-1,best=0;
+while(l&lt;r){best=Math.max(best,(r-l)*Math.min(h[l],h[r]));if(h[l]&lt;h[r])l++;else r--;}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,8,6,2,5,4,8,3,7]</pre></div>
+            <div><h4>Expected output</h4><pre>49</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-93">
+          <div class="exercise-top"><span class="number">Exercise 93</span><span class="level">Java · Worked example</span></div>
+          <h3>Maximum subarray sum using Kadane</h3>
+          <p class="eli"><strong>ELI10:</strong> Keep the best sum ending at the current position and the best seen overall.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={-2,1,-3,4,-1,2,1,-5,4}; int cur=a[0],best=a[0];
+for(int i=1;i&lt;a.length;i++){cur=Math.max(a[i],cur+a[i]);best=Math.max(best,cur);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[-2,1,-3,4,-1,2,1,-5,4]</pre></div>
+            <div><h4>Expected output</h4><pre>6</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-94">
+          <div class="exercise-top"><span class="number">Exercise 94</span><span class="level">Java · Worked example</span></div>
+          <h3>Minimum Window Substring</h3>
+          <p class="eli"><strong>ELI10:</strong> Grow until the window contains all needed characters, then shrink it while it remains valid.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;ADOBECODEBANC&quot;,t=&quot;ABC&quot;; Map&lt;Character,Integer&gt; need=new HashMap&lt;&gt;();
+for(char c:t.toCharArray())need.put(c,need.getOrDefault(c,0)+1);
+int left=0,formed=0,required=need.size(),best=Integer.MAX_VALUE,start=0;
+Map&lt;Character,Integer&gt; have=new HashMap&lt;&gt;();
+for(int right=0;right&lt;s.length();right++){char c=s.charAt(right);have.put(c,have.getOrDefault(c,0)+1);
+ if(need.containsKey(c)&amp;&amp;have.get(c).intValue()==need.get(c).intValue())formed++;
+ while(formed==required){if(right-left+1&lt;best){best=right-left+1;start=left;}char x=s.charAt(left++);have.put(x,have.get(x)-1);if(need.containsKey(x)&amp;&amp;have.get(x)&lt;need.get(x))formed--;}}
+System.out.println(best==Integer.MAX_VALUE?&quot;&quot;:s.substring(start,start+best));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>s=ADOBECODEBANC, t=ABC</pre></div>
+            <div><h4>Expected output</h4><pre>BANC</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(k)</span></div>
+        </article>
+        <article class="exercise" id="exercise-95">
+          <div class="exercise-top"><span class="number">Exercise 95</span><span class="level">Java · Worked example</span></div>
+          <h3>Subarray Sum Equals K</h3>
+          <p class="eli"><strong>ELI10:</strong> Count how often the needed earlier prefix sum has appeared.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,3}; int k=3,sum=0,count=0; Map&lt;Integer,Integer&gt; seen=new HashMap&lt;&gt;();seen.put(0,1);
+for(int x:a){sum+=x;count+=seen.getOrDefault(sum-k,0);seen.put(sum,seen.getOrDefault(sum,0)+1);}
+System.out.println(count);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,3], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>2</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-96">
+          <div class="exercise-top"><span class="number">Exercise 96</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest Consecutive Sequence</h3>
+          <p class="eli"><strong>ELI10:</strong> Put numbers in a set. Only start counting at a number that has no predecessor.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={100,4,200,1,3,2}; Set&lt;Integer&gt;s=new HashSet&lt;&gt;();for(int x:a)s.add(x);int best=0;
+for(int x:s)if(!s.contains(x-1)){int y=x;while(s.contains(y))y++;best=Math.max(best,y-x);}
+System.out.println(best);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[100,4,200,1,3,2]</pre></div>
+            <div><h4>Expected output</h4><pre>4</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n) average</span><span><b>Space:</b> O(n)</span></div>
+        </article>
+        <article class="exercise" id="exercise-97">
+          <div class="exercise-top"><span class="number">Exercise 97</span><span class="level">Java · Worked example</span></div>
+          <h3>Rotate array right by K</h3>
+          <p class="eli"><strong>ELI10:</strong> Reverse the whole array, then reverse the first K values and the remaining values.</p>
+          <h4>Java program</h4>
+          <pre><code>int[] a={1,2,3,4,5,6,7}; int k=3; k%=a.length;
+reverse(a,0,a.length-1);reverse(a,0,k-1);reverse(a,k,a.length-1);
+System.out.println(Arrays.toString(a));
+// Add: static void reverse(int[] a,int l,int r){while(l&lt;r){int t=a[l];a[l++]=a[r];a[r--]=t;}}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,2,3,4,5,6,7], K=3</pre></div>
+            <div><h4>Expected output</h4><pre>[5,6,7,1,2,3,4]</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n)</span><span><b>Space:</b> O(1)</span></div>
+        </article>
+        <article class="exercise" id="exercise-98">
+          <div class="exercise-top"><span class="number">Exercise 98</span><span class="level">Java · Worked example</span></div>
+          <h3>Median of two sorted arrays</h3>
+          <p class="eli"><strong>ELI10:</strong> The efficient method uses binary search to split both arrays so left-side values are no larger than right-side values.</p>
+          <h4>Java program</h4>
+          <pre><code>// Full solution is advanced: binary-search a partition in the shorter array.
+// For a classroom baseline, merge both sorted arrays, then take the middle.
+int[] a={1,3},b={2}; int[] c=new int[a.length+b.length];
+int i=0,j=0,k=0;while(i&lt;a.length&amp;&amp;j&lt;b.length)c[k++]=a[i]&lt;b[j]?a[i++]:b[j++];
+while(i&lt;a.length)c[k++]=a[i++];while(j&lt;b.length)c[k++]=b[j++];
+double median=c.length%2==1?c[c.length/2]:(c[c.length/2-1]+c[c.length/2])/2.0;
+System.out.println(median);</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>[1,3] and [2]</pre></div>
+            <div><h4>Expected output</h4><pre>2.0 (merge baseline O(n+m); optimal binary-search solution O(log(min(n,m))) )</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+m) baseline</span><span><b>Space:</b> O(n+m) baseline</span></div>
+        </article>
+        <article class="exercise" id="exercise-99">
+          <div class="exercise-top"><span class="number">Exercise 99</span><span class="level">Java · Worked example</span></div>
+          <h3>KMP pattern matching</h3>
+          <p class="eli"><strong>ELI10:</strong> KMP remembers how much of the pattern already matched, so it avoids rechecking characters unnecessarily.</p>
+          <h4>Java program</h4>
+          <pre><code>String text=&quot;ABABDABACDABABCABAB&quot;,p=&quot;ABABCABAB&quot;;
+int[] lps=new int[p.length()];
+for(int i=1,len=0;i&lt;p.length();){if(p.charAt(i)==p.charAt(len))lps[i++]=++len;else if(len&gt;0)len=lps[len-1];else lps[i++]=0;}
+for(int i=0,j=0;i&lt;text.length();){if(text.charAt(i)==p.charAt(j)){i++;j++;if(j==p.length()){System.out.println(i-j);j=lps[j-1];}}else if(j&gt;0)j=lps[j-1];else i++;}</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>Text=ABABDABACDABABCABAB; pattern=ABABCABAB</pre></div>
+            <div><h4>Expected output</h4><pre>10</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n+m)</span><span><b>Space:</b> O(m)</span></div>
+        </article>
+        <article class="exercise" id="exercise-100">
+          <div class="exercise-top"><span class="number">Exercise 100</span><span class="level">Java · Worked example</span></div>
+          <h3>Longest palindromic substring</h3>
+          <p class="eli"><strong>ELI10:</strong> Expand around every possible centre and keep the longest matching stretch.</p>
+          <h4>Java program</h4>
+          <pre><code>String s=&quot;babad&quot;; int start=0,best=0;
+for(int c=0;c&lt;s.length();c++)for(int d=0;d&lt;2;d++){int l=c,r=c+d;while(l&gt;=0&amp;&amp;r&lt;s.length()&amp;&amp;s.charAt(l)==s.charAt(r)){if(r-l+1&gt;best){start=l;best=r-l+1;}l--;r++;}}
+System.out.println(s.substring(start,start+best));</code></pre>
+          <div class="io-grid">
+            <div><h4>Sample input / data</h4><pre>babad</pre></div>
+            <div><h4>Expected output</h4><pre>bab (or aba)</pre></div>
+          </div>
+          <div class="complexity"><span><b>Time:</b> O(n²)</span><span><b>Space:</b> O(1)</span></div>
+        </article></section>
+</main></div>
+<footer>Teaching note: Complexity describes how work grows as input size grows. The exact running time depends on the machine and input, but Big-O describes the growth pattern.</footer>
+<a class="toplink" href="#top">↑ Back to top</a>
+</body></html>
