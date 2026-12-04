@@ -148,11 +148,11 @@ function render(){
  grid.innerHTML='';
  let added=0,done=0,shown=0;
  for(let i=1;i<=65;i++){
-  const s=sessions[i],isSessionOne=(i===1),isSessionTwo=(i===2);
-  const has=isSessionOne||isSessionTwo||!!(s&&(s.title||s.description||s.notes||s.topic||s.module));
+  const s=sessions[i],isSessionOne=(i===1),isSessionTwo=(i===2),isSessionThree=(i===3);
+  const has=isSessionOne||isSessionTwo||isSessionThree||!!(s&&(s.title||s.description||s.notes||s.topic||s.module));
   if(has)added++;if(s&&s.status==='done')done++;
-  const title=isSessionOne?'Program Execution in RAM':(isSessionTwo?'Recursion & Tail Recursion':(has?(s.title||s.topic||'Untitled session'):'Session not added yet'));
-  const description=isSessionOne?'Open the complete Java program examples for Session 1.':(isSessionTwo?'Open the complete Java Recursion and Tail Recursion lesson with 20 Java examples, outputs and complexity analysis.':(has?(s.description||s.topic||s.module||'Click to add teaching content.'):'Click to add title, notes and Java examples.'));
+  const title=isSessionOne?'Program Execution in RAM':(isSessionTwo?'Recursion & Tail Recursion':(isSessionThree?'Array Fundamentals':(has?(s.title||s.topic||'Untitled session'):'Session not added yet')));
+  const description=isSessionOne?'Open the complete Java program examples for Session 1.':(isSessionTwo?'Open the complete Java Recursion and Tail Recursion lesson with 20 Java examples, outputs and complexity analysis.':(isSessionThree?'Open Array.html for ELI10 explanations, Java programs, sample input/output and complexity analysis.':(has?(s.description||s.topic||s.module||'Click to add teaching content.'):'Click to add title, notes and Java examples.')));
   const hay=`${i} ${title} ${s?.module||''} ${s?.topic||''} ${s?.description||''}`.toLowerCase();
   if(q&&!hay.includes(q))continue;
   if(f==='added'&&!has)continue;if(f==='empty'&&has)continue;if(f==='done'&&(!s||s.status!=='done'))continue;
@@ -160,14 +160,16 @@ function render(){
   const card=document.createElement('button');
   card.type='button';card.className='session'+(s?.status==='done'?' done':'');
   card.style.animationDelay=Math.min(shown*18,250)+'ms';
-  card.innerHTML=`<div class="top"><span class="num">SESSION ${String(i).padStart(2,'0')}</span><span class="status">${(isSessionOne||isSessionTwo)?'Ready to open':(s?.status==='done'?'Completed':has?'Added':'Empty slot')}</span></div>
+  card.innerHTML=`<div class="top"><span class="num">SESSION ${String(i).padStart(2,'0')}</span><span class="status">${(isSessionOne||isSessionTwo||isSessionThree)?'Ready to open':(s?.status==='done'?'Completed':has?'Added':'Empty slot')}</span></div>
    <h3>${escapeHtml(title)}</h3><div class="desc">${escapeHtml(description)}</div>
-   <div class="foot"><span>${isSessionOne?'Java examples':(isSessionTwo?'20 recursion examples':'Add module')}</span><span class="open">${isSessionOne?'Open Session 1 ↗':(isSessionTwo?'Open Session 02 ↗':(has?'Open ↗':'＋ Add'))}</span></div>`;
+   <div class="foot"><span>${isSessionOne?'Java examples':(isSessionTwo?'20 recursion examples':(isSessionThree?'Array.html lesson':'Add module'))}</span><span class="open">${isSessionOne?'Open Session 1 ↗':(isSessionTwo?'Open Session 02 ↗':(isSessionThree?'Open Array.html ↗':(has?'Open ↗':'＋ Add')))}</span></div>`;
   card.onclick=()=>{
    if(i===1){
     window.location.href = new URL('program_execution_in_ram_projector.html', window.location.href).href;
    }else if(i===2){
     window.location.href = new URL('session%202%20recursion.html', window.location.href).href;
+   }else if(i===3){
+    window.location.href = new URL('Array.html', window.location.href).href;
    }else{
     has?openView(i):openEditor(i);
    }
