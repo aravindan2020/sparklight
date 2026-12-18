@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Searching Algorithms in Java – Teaching Notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172238;font:15px/1.6 Arial,sans-serif}header{background:#173b79;color:white;padding:28px max(20px,calc((100% - 1180px)/2))}header h1{margin:0;font-size:30px}header p{margin:5px 0 0;color:#dce8ff}.layout{max-width:1180px;margin:22px auto;padding:0 16px;display:grid;grid-template-columns:250px 1fr;gap:18px}nav,main{background:white;border:1px solid #dce4ef;border-radius:14px;padding:18px;box-shadow:0 5px 22px #18345c0c}nav{position:sticky;top:12px;height:calc(100vh - 24px);overflow:auto}nav a{display:block;padding:5px 7px;color:#30466a;text-decoration:none;font-size:13px;border-radius:6px}nav a:hover{background:#edf3ff;color:#1749ad}nav b{display:block;color:#2457bd;margin:13px 5px 4px;font-size:12px}section{padding:22px 0;border-top:1px solid #e0e6ef;scroll-margin-top:12px}section:first-child{border:0}.tag{font-size:11px;color:#2457bd;background:#edf3ff;border-radius:20px;padding:4px 9px}h2{font-size:21px;color:#173b79;margin:10px 0}h3{font-size:15px;margin:16px 0 6px}p{margin:5px 0}pre{background:#101a2b;color:#eaf1ff;padding:15px;border-radius:9px;overflow:auto;font:12.5px/1.55 Consolas,monospace}code{font-family:Consolas,monospace}.out{background:#f0f3f7;padding:10px;border-radius:8px;white-space:pre-wrap;font:13px Consolas,monospace}table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}td,th{border:1px solid #dce4ef;padding:8px;text-align:left}th{background:#f0f4fa}.eq{background:#fff8e8;border:1px solid #f0dfb4;padding:10px;border-radius:8px;white-space:pre-wrap;font-family:Consolas,monospace}.result{background:#eaf7f0;border-left:4px solid #128052;padding:11px;border-radius:7px}.intro{background:#eff5ff;border:1px solid #d8e5ff;padding:14px;border-radius:9px;margin-bottom:18px;color:#334563}.small{color:#68778d;font-size:12px}@media(max-width:780px){.layout{grid-template-columns:1fr}nav{position:static;height:auto;max-height:260px}}
+</style></head><body>
+<header><h1>Searching Algorithms in Java</h1><p>ELI10 explanations • Java implementations • outputs • step counts • complexity derivations</p></header>
+<div class="layout"><nav><b>TOPIC INDEX</b><div id="links"></div></nav><main>
+<div class="intro"><b>How to use:</b> Every topic follows your six requested sections. Programs are standalone Java examples. <br><span class="small">Step counts are simplified teaching models (main comparisons/iterations); exact counts may vary slightly with loop-condition checks. Binary Search requires sorted data unless the topic states a special structure.</span></div>
+<div id="content"></div>
+</main></div>
+<script>
+const D=[
+["1. Fundamentals of Searching","Linear Search — algorithm, implementation and O(n) complexity","Like checking names one by one on an attendance list. Stop when the target is found or the list ends. It works on sorted and unsorted data.",
+`int[] a={12,25,7,30,18}; int target=30, pos=-1;
+for(int i=0;i<a.length;i++){
+  if(a[i]==target){pos=i;break;}
+}
+System.out.println(pos==-1?"Not found":"Found at index "+pos);`,"Found at index 3",
+[["Loop visits","At most n"],["Target comparisons","At most n"],["Extra storage","Constant"]],
+"T(n)=c₁n+c₂  ⇒  O(n)","Worst O(n), best O(1), auxiliary space O(1)."],
+["1. Fundamentals of Searching","Best-case, average-case and worst-case Linear Search","If the target is first, only one comparison is needed. If it is around the middle, about half the list is checked. If last or absent, all n items may be checked.",
+`int[] a={10,20,30,40,50};
+int target=30, comparisons=0;
+for(int i=0;i<a.length;i++){
+  comparisons++;
+  if(a[i]==target) break;
+}
+System.out.println("Comparisons: "+comparisons);`,"Comparisons: 3",
+[["Best case","1 comparison"],["Average successful case","(n+1)/2 comparisons"],["Worst case","n comparisons"]],
+"Best: T(n)=1=O(1)\nAverage: T(n)=(n+1)/2=O(n)\nWorst: T(n)=n=O(n)","Best O(1), average O(n), worst O(n). Average assumes target is equally likely at each position."],
+["1. Fundamentals of Searching","Searching in sorted versus unsorted data","In an unsorted list, there is no clue where the target is, so check one by one. In sorted data, Binary Search can discard half the remaining range each time.",
+`int[] sorted={10,20,30,40,50,60};
+int target=50, low=0, high=sorted.length-1;
+while(low<=high){
+  int mid=low+(high-low)/2;
+  if(sorted[mid]==target){System.out.println(mid);break;}
+  else if(sorted[mid]<target) low=mid+1;
+  else high=mid-1;
+}`,"4",
+[["Unsorted + Linear Search","O(n)"],["Already sorted + Binary Search","O(log n)"],["Sort first, then search","O(n log n) + O(log n) per search"]],
+"Unsorted: O(n)\nSorted: O(log n) per Binary Search\nSort once + q searches: O(n log n + q log n)","Use Linear Search for unsorted data. Use Binary Search when data is sorted and repeated/fast searching matters."],
+["1. Fundamentals of Searching","Comparing Linear Search and Binary Search","Linear Search checks each item. Binary Search checks the middle and eliminates half. Binary Search is faster on large sorted arrays, but Linear Search does not need sorting.",
+`int[] a={5,10,15,20,25,30,35,40}; int x=30;
+int linear=0;
+for(int v:a){linear++;if(v==x)break;}
+int low=0,high=a.length-1,binary=0;
+while(low<=high){
+ int mid=low+(high-low)/2; binary++;
+ if(a[mid]==x)break;
+ if(a[mid]<x)low=mid+1;else high=mid-1;
+}
+System.out.println("Linear checks: "+linear);
+System.out.println("Binary checks: "+binary);`,"Linear checks: 6\nBinary checks: 2",
+[["Linear Search","Up to n comparisons"],["Binary Search","About log₂n comparisons"],["Binary precondition","Array must be sorted"]],
+"Linear: T(n)=O(n)\nBinary: T(n)=O(log n)","Linear O(n); Binary O(log n). Include sorting cost if the input is not already sorted."],
+["2. Binary Search","Binary Search on a sorted array","Like finding a word in a dictionary. Check the middle. If the target is larger, search right; if smaller, search left. Repeat until found or the range is empty.",
+`int[] a={10,20,30,40,50,60,70}; int x=50;
+int low=0,high=a.length-1;
+while(low<=high){
+ int mid=low+(high-low)/2;
+ if(a[mid]==x){System.out.println("Found at "+mid);break;}
+ else if(a[mid]<x)low=mid+1;
+ else high=mid-1;
+}`,"Found at 4",
+[["Middle calculation and comparison","Constant work per iteration"],["Remaining range","About n/2, n/4, n/8, ..."],["Iterations","About log₂n"]],
+"n/2ᵏ ≤ 1  ⇒  k ≥ log₂n\nT(n)=O(log n)","Time O(log n), auxiliary space O(1). Input must be sorted."],
+["2. Binary Search","Iterative Binary Search","Iterative means repeating with a loop. Low and high mark the current search range. Each pass checks mid and moves one boundary.",
+`static int search(int[] a,int x){
+ int low=0,high=a.length-1;
+ while(low<=high){
+  int mid=low+(high-low)/2;
+  if(a[mid]==x)return mid;
+  else if(a[mid]<x)low=mid+1;
+  else high=mid-1;
+ }
+ return -1;
+}
+// Example: search(new int[]{2,4,6,8,10,12},8)`,"3",
+[["Initialise low/high","O(1)"],["Each loop iteration","O(1)"],["Number of iterations","O(log n)"]],
+"T(n)=T(n/2)+c  ⇒  O(log n)\nS(n)=O(1)","Time O(log n), auxiliary space O(1)."],
+["2. Binary Search","Recursive Binary Search","Recursion means a method calls itself on a smaller range. Each call keeps only the left or right half. The base case stops when the range becomes empty.",
+`static int search(int[] a,int low,int high,int x){
+ if(low>high)return -1;
+ int mid=low+(high-low)/2;
+ if(a[mid]==x)return mid;
+ if(a[mid]<x)return search(a,mid+1,high,x);
+ return search(a,low,mid-1,x);
+}
+// Example: search(a,0,a.length-1,15)`,"For a = {3,6,9,12,15,18}, target 15: 4",
+[["Work per call","O(1)"],["Range after each call","n/2"],["Recursive calls / stack depth","O(log n)"]],
+"T(n)=T(n/2)+c  ⇒  O(log n)\nS(n)=O(log n) for call stack","Time O(log n), auxiliary space O(log n) due to recursive calls."],
+["2. Binary Search","Loop invariants and correctness of Binary Search","A loop invariant is a promise that stays true. Here, if the target exists, it is always inside the current range [low, high]. Sorted order lets us safely discard the half that cannot contain it.",
+`int[] a={1,4,7,9,12,16}; int x=12;
+int low=0,high=a.length-1;
+while(low<=high){
+ // Invariant: if x exists, it is in [low, high].
+ int mid=low+(high-low)/2;
+ if(a[mid]==x){System.out.println(mid);break;}
+ if(a[mid]<x)low=mid+1;else high=mid-1;
+}`,"4",
+[["Initialisation","Invariant true for whole array"],["Maintenance","Discard only a half proven not to contain target"],["Termination","Found target or range becomes empty"]],
+"Initialisation + Maintenance + Termination ⇒ Correctness\nT(n)=T(n/2)+c ⇒ O(log n)","Correctness follows from the invariant. Time O(log n), auxiliary space O(1)."],
+["2. Binary Search","Common Binary Search errors and debugging","Common mistakes: using an unsorted array, using the wrong loop condition, not moving beyond mid, or calculating mid unsafely. Test first, last, middle, missing and one-element cases.",
+`int[] a={2,5,8,11,14}; int x=14;
+int low=0,high=a.length-1,answer=-1;
+while(low<=high){
+ int mid=low+(high-low)/2;
+ if(a[mid]==x){answer=mid;break;}
+ else if(a[mid]<x)low=mid+1;
+ else high=mid-1;
+}
+System.out.println(answer);`,"4",
+[["Midpoint and comparisons","O(1) per iteration"],["Boundary update","Must use mid+1 or mid-1"],["Iterations","O(log n)"]],
+"T(n)=T(n/2)+c  ⇒  O(log n)","Correct implementation: O(log n) time and O(1) extra space."],
+["3. Binary Search Variants","First occurrence of an element","When duplicates exist, ordinary Binary Search may find any copy. To find the first, save the match and continue searching left.",
+`int[] a={1,2,2,2,3,4}; int x=2;
+int low=0,high=a.length-1,ans=-1;
+while(low<=high){
+ int mid=low+(high-low)/2;
+ if(a[mid]==x){ans=mid;high=mid-1;}
+ else if(a[mid]<x)low=mid+1;
+ else high=mid-1;
+}
+System.out.println(ans);`,"1",
+[["Each iteration","O(1) work"],["Search range","Halved each time"],["Remember answer","O(1)"]],
+"T(n)=T(n/2)+c  ⇒  O(log n)","Time O(log n), auxiliary space O(1)."],
+["3. Binary Search Variants","Last occurrence of an element","To find the last copy, save the matching index and continue searching to the right.",
+`int[] a={1,2,2,2,3,4}; int x=2;
+int low=0,high=a.length-1,ans=-1;
+while(low<=high){
+ int mid=low+(high-low)/2;
+ if(a[mid]==x){ans=mid;low=mid+1;}
+ else if(a[mid]<x)low=mid+1;
+ else high=mid-1;
+}
+System.out.println(ans);`,"3",
+[["Each iteration","O(1) work"],["Search range","Halved each time"],["Remember answer","O(1)"]],
+"T(n)=T(n/2)+c  ⇒  O(log n)","Time O(log n), auxiliary space O(1)."],
+["3. Binary Search Variants","Count occurrences of an element in a sorted array","Find the first and last positions. Count = last − first + 1. If the target is absent, return zero.",
+`static int bound(int[] a,int x,boolean first){
+ int l=0,h=a.length-1,ans=-1;
+ while(l<=h){
+  int m=l+(h-l)/2;
+  if(a[m]==x){ans=m;if(first)h=m-1;else l=m+1;}
+  else if(a[m]<x)l=m+1;else h=m-1;
+ }
+ return ans;
+}
+// a={1,2,2,2,2,3}; x=2
+int f=bound(a,2,true), last=bound(a,2,false);
+int count=(f==-1)?0:last-f+1;
+System.out.println(count);`,"4",
+[["Find first occurrence","O(log n)"],["Find last occurrence","O(log n)"],["Calculate count","O(1)"]],
+"T(n)=O(log n)+O(log n)+O(1)\n=O(2 log n + 1)=O(log n)","Time O(log n), auxiliary space O(1)."],
+["3. Binary Search Variants","Search in a rotated sorted array","A sorted array can be rotated. At least one half around mid is still sorted. Identify that half, check whether the target belongs there, and discard the other half.",
+`int[] a={4,5,6,7,1,2,3}; int x=2;
+int low=0,high=a.length-1,ans=-1;
+while(low<=high){
+ int mid=low+(high-low)/2;
+ if(a[mid]==x){ans=mid;break;}
+ if(a[low]<=a[mid]){
+  if(x>=a[low]&&x<a[mid])high=mid-1;
+  else low=mid+1;
+ }else{
+  if(x>a[mid]&&x<=a[high])low=mid+1;
+  else high=mid-1;
+ }
+}
+System.out.println(ans);`,"5",
+[["Find mid and identify sorted half","O(1)"],["Discard other half","About half the range"],["Iterations","O(log n)"]],
+"T(n)=T(n/2)+c  ⇒  O(log n)","Time O(log n), auxiliary space O(1), assuming distinct values."],
+["3. Binary Search Variants","Search with duplicate elements in a rotated array","Duplicates may make it unclear which half is sorted. If low, mid and high values are equal, shrink both ends. This special case can make the worst case linear.",
+`int[] a={2,5,6,0,0,1,2}; int x=0;
+int low=0,high=a.length-1; boolean found=false;
+while(low<=high){
+ int mid=low+(high-low)/2;
+ if(a[mid]==x){found=true;break;}
+ if(a[low]==a[mid]&&a[mid]==a[high]){low++;high--;}
+ else if(a[low]<=a[mid]){
+  if(x>=a[low]&&x<a[mid])high=mid-1;else low=mid+1;
+ }else{
+  if(x>a[mid]&&x<=a[high])low=mid+1;else high=mid-1;
+ }
+}
+System.out.println(found);`,"true",
+[["Normal distinguishable halves","Often O(log n)"],["Ambiguous duplicate case","May shrink by only two positions"],["Worst-case iterations","O(n)"]],
+"Typical: O(log n)\nWorst: T(n)=T(n-1)+c ⇒ O(n)","Worst-case time O(n), auxiliary space O(1)."],
+["4. Searching in Structured Data","Searching in a two-dimensional sorted matrix","If each row is sorted and each row starts after the previous row ends, imagine the matrix as one long sorted array. Binary Search a virtual index, then map it to row and column.",
+`int[][] a={{1,3,5,7},{10,11,16,20},{23,30,34,60}};
+int target=16, rows=a.length, cols=a[0].length;
+int low=0,high=rows*cols-1; boolean found=false;
+while(low<=high){
+ int mid=low+(high-low)/2;
+ int row=mid/cols, col=mid%cols;
+ if(a[row][col]==target){found=true;break;}
+ else if(a[row][col]<target)low=mid+1;
+ else high=mid-1;
+}
+System.out.println(found);`,"true",
+[["Virtual size","N = rows × columns"],["Each iteration","O(1) mapping and comparison"],["Iterations","O(log₂N)"]],
+"N = r × c\nT(r,c)=O(log₂(r × c))\nS(r,c)=O(1)","Time O(log(rows × columns)), extra space O(1). Requires globally sorted row-major order and a non-empty rectangular matrix."],
+["4. Searching in Structured Data","Searching in a row-wise and column-wise sorted matrix","Each row increases left to right and each column increases top to bottom. Start at the top-right. If too large move left; if too small move down. Each move eliminates a row or column.",
+`int[][] a={{1,4,7,11},{2,5,8,12},{3,6,9,16},{10,13,14,17}};
+int target=9,row=0,col=a[0].length-1; boolean found=false;
+while(row<a.length&&col>=0){
+ if(a[row][col]==target){found=true;break;}
+ else if(a[row][col]>target)col--;
+ else row++;
+}
+System.out.println(found);`,"true",
+[["Start position","1"],["Each move","Eliminates one row or column"],["Maximum moves","At most rows + columns − 1"]],
+"T(r,c) ≤ r+c−1\nT(r,c)=O(r+c)\nS(r,c)=O(1)","Time O(rows + columns), auxiliary space O(1). This staircase method is not ordinary Binary Search."],
+["4. Searching in Structured Data","Searching in sorted ranges and answer spaces","Sometimes we search possible answers, not array positions. Example: minimum speed to finish work before a deadline. If a speed works, every faster speed works too. This monotonic yes/no property allows Binary Search over the answer range.",
+`static boolean canFinish(int[] piles,int hours,int speed){
+ long used=0;
+ for(int p:piles) used+=(p+speed-1)/speed;
+ return used<=hours;
+}
+static int minSpeed(int[] piles,int hours){
+ int low=1,high=0;
+ for(int p:piles)high=Math.max(high,p);
+ while(low<high){
+  int mid=low+(high-low)/2;
+  if(canFinish(piles,hours,mid))high=mid;
+  else low=mid+1;
+ }
+ return low;
+}
+// piles={3,6,7,11}, hours=8 => minSpeed(piles,8)`,"4",
+[["Feasibility check","O(n)"],["Possible answer range","M values"],["Binary Search checks","O(log M)"],["Total","O(n log M)"]],
+"T(n,M)=O(n) × O(log M)\n=O(n log M)\nM = maximum candidate answer","Time O(n log M), auxiliary space O(1). Feasibility must be monotonic."]
+];
+const nav=document.getElementById('links'), content=document.getElementById('content');
+let group='';
+D.forEach((t,i)=>{
+ if(t[0]!==group){group=t[0];let b=document.createElement('b');b.textContent=group;nav.appendChild(b);}
+ let a=document.createElement('a');a.href='#topic'+i;a.textContent=t[1];nav.appendChild(a);
+ let s=document.createElement('section');s.id='topic'+i;
+ let rows=t[5].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+ s.innerHTML=`<span class="tag">${t[0]}</span><h2>${t[1]}</h2>
+ <h3>1. Explanation (ELI10)</h3><p>${t[2]}</p>
+ <h3>2. Program (Java)</h3><pre></pre>
+ <h3>3. Output</h3><div class="out"></div>
+ <h3>4. Time Complexity — Step Count</h3><table><tr><th>Operation / step</th><th>Count / growth</th></tr>${rows}</table>
+ <h3>5. Original Equation</h3><div class="eq"></div>
+ <h3>6. Final Time Complexity Result</h3><div class="result"></div>`;
+ s.querySelector('pre').textContent=t[3];s.querySelector('.out').textContent=t[4];s.querySelector('.eq').textContent=t[6];s.querySelector('.result').textContent=t[7];content.appendChild(s);
+});
+</script></body></html>
