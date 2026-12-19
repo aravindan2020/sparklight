@@ -148,11 +148,23 @@ function render(){
  grid.innerHTML='';
  let added=0,done=0,shown=0;
  for(let i=1;i<=65;i++){
-  const s=sessions[i],isSessionOne=(i===1),isSessionTwo=(i===2),isSessionThree=(i===3),isSessionFour=(i===4);
+ const s=sessions[i],
+isSessionOne=(i===1),
+isSessionTwo=(i===2),
+isSessionThree=(i===3),
+isSessionFour=(i===4);
   const has=isSessionOne||isSessionTwo||isSessionThree||isSessionFour||!!(s&&(s.title||s.description||s.notes||s.topic||s.module));
   if(has)added++;if(s&&s.status==='done')done++;
-  const title=isSessionOne?'Program Execution in RAM':(isSessionTwo?'Recursion & Tail Recursion':(isSessionThree?'Array Fundamentals':(isSessionFour?'CO4 – Searching Algorithms in Java':(has?(s.title||s.topic||'Untitled session'):'Session not added yet'))));
-  const description=isSessionOne?'Open the complete Java program examples for Session 1.':(isSessionTwo?'Open the complete Java Recursion and Tail Recursion lesson with 20 Java examples, outputs and complexity analysis.':(isSessionThree?'Open Array.html for ELI10 explanations, Java programs, sample input/output and complexity analysis.':(isSessionFour?'Open co4.html for CO4 searching algorithms: ELI10 explanations, Java programs, outputs and time-complexity analysis.':(has?(s.description||s.topic||s.module||'Click to add teaching content.'):'Click to add title, notes and Java examples.')))));
+  const title=isSessionOne?'Program Execution in RAM':
+   (isSessionTwo?'Recursion & Tail Recursion':
+   (isSessionThree?'Array Fundamentals':
+   (isSessionFour?'CO4 Searching Algorithms':
+   (has?(s.title||s.topic||'Untitled session'):'Session not added yet'))));
+  const description=isSessionOne?'Open the complete Java program examples for Session 1.':
+   (isSessionTwo?'Open the complete Java Recursion and Tail Recursion lesson with 20 Java examples, outputs and complexity analysis.':
+   (isSessionThree?'Open Array.html for ELI10 explanations, Java programs, sample input/output and complexity analysis.':
+   (isSessionFour?'Open co4.html for CO4 searching algorithms: ELI10 explanations, Java programs, sample outputs and time-complexity analysis.':
+   (has?(s.description||s.topic||s.module||'Click to add teaching content.'):'Click to add title, notes and Java examples.'))));
   const hay=`${i} ${title} ${s?.module||''} ${s?.topic||''} ${s?.description||''}`.toLowerCase();
   if(q&&!hay.includes(q))continue;
   if(f==='added'&&!has)continue;if(f==='empty'&&has)continue;if(f==='done'&&(!s||s.status!=='done'))continue;
@@ -172,7 +184,6 @@ function render(){
     window.location.href = new URL('Array.html', window.location.href).href;
    }else if(i===4){
     window.location.href = new URL('co4.html', window.location.href).href;
-   }else{
     has?openView(i):openEditor(i);
    }
   };
